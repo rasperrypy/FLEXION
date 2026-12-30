@@ -1,9 +1,10 @@
 # Label taxonomy
 
-This file is the source of truth for repository labels. It does not create
-labels by itself: apply them in the GitHub UI or with the GitHub CLI/API when
-managing the repository. Keep the list small; add a label only when it helps
-route real work.
+This file is the source of truth for repository labels. The 14 project labels
+below are applied to `rasperrypy/FLEXION`. GitHub's default labels outside this
+taxonomy (`accessibility`, `duplicate`, `invalid`, `question`, `wontfix`) remain
+for general triage. Keep the list small; add a label only when it helps route
+real work.
 
 | Label                  | Color    | Description                                                          |
 | ---------------------- | -------- | -------------------------------------------------------------------- |

@@ -42,8 +42,9 @@ This roadmap records the real state of the project. Items are marked as **Done**
 
 ### In progress
 
-- **Release verification.** First push to GitHub, tag `v0.1.0`, first CI run and release artifact
-  check.
+- **Release verification.** First push and tag `v0.1.0` are complete. The CI, CodeQL and Release
+  workflow runs are queued by a GitHub Actions incident (standard runner start delays); confirm the
+  runs and the uploaded release assets when the queue clears.
 
 ## Next — v0.2: real-time rendering and flight interface
 
