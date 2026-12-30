@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" width="1600" height="420" role="img" aria-labelledby="flexionBannerTitle flexionBannerDesc">
+  <title id="flexionBannerTitle">FLEXION — soft-body flight simulation</title>
+  <desc id="flexionBannerDesc">Dark technical banner with the FLEXION wordmark, a flexed wing truss lattice schematic, airflow streamlines, and factual descriptors: XPBD lattice, lifting-line aero, elasto-plastic structure.</desc>
+  <defs>
+    <linearGradient id="bannerBg" x1="0" y1="0" x2="1" y2="0.75">
+      <stop offset="0" stop-color="#061019"/>
+      <stop offset="0.5" stop-color="#0A1B27"/>
+      <stop offset="1" stop-color="#08151F"/>
+    </linearGradient>
+    <radialGradient id="bannerGlowCyan" cx="0.78" cy="0.36" r="0.52">
+      <stop offset="0" stop-color="#2BC4C9" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#2BC4C9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bannerGlowAmber" cx="0.04" cy="0.98" r="0.42">
+      <stop offset="0" stop-color="#F5B64C" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#F5B64C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bannerEdge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4FD8D2" stop-opacity="0.9"/>
+      <stop offset="0.45" stop-color="#4FD8D2" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#4FD8D2" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="bannerGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#9FC4D4" stroke-opacity="0.055" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="420" fill="url(#bannerBg)"/>
+  <rect width="1600" height="420" fill="url(#bannerGrid)"/>
+  <rect width="1600" height="420" fill="url(#bannerGlowCyan)"/>
+  <rect width="1600" height="420" fill="url(#bannerGlowAmber)"/>
+  <rect y="0" width="1600" height="3" fill="url(#bannerEdge)"/>
+
+  <!-- Eyebrow -->
+  <text x="92" y="82" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="12" letter-spacing="3.6" fill="#58D7D0">AEROSPACE SIMULATION  /  PHYSICS CORE</text>
+
+  <!-- Flexed wing lattice mark -->
+  <g transform="translate(92 118) scale(1.01)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 88 C34 96 72 90 102 72 C120 61 136 50 154 42" stroke="#4FD8D2" stroke-width="2.2" opacity="0.55"/>
+    <path d="M8 70 C34 74 62 70 86 58" stroke="#4FD8D2" stroke-width="1.7" opacity="0.3"/>
+    <g stroke="#DCE9EE" stroke-width="3">
+      <path d="M20 50 L48 42 L78 32 L106 22 L130 14"/>
+      <path d="M20 82 L52 74 L84 62 L112 48 L134 32"/>
+      <path d="M20 50 L20 82 M48 42 L52 74 M78 32 L84 62 M106 22 L112 48 M130 14 L134 32"/>
+    </g>
+    <g stroke="#8FAEBD" stroke-width="2.1">
+      <path d="M20 50 L52 74 M48 42 L84 62 M78 32 L112 48 M106 22 L134 32"/>
+    </g>
+    <path d="M48 42 L84 62" stroke="#F5B64C" stroke-width="2.8"/>
+    <path d="M78 32 L106 22" stroke="#4FD8D2" stroke-width="3.2"/>
+    <g fill="#07131C" stroke="#E6F1F5" stroke-width="2">
+      <circle cx="20" cy="50" r="3.8"/>
+      <circle cx="48" cy="42" r="3.8"/>
+      <circle cx="78" cy="32" r="3.8"/>
+      <circle cx="106" cy="22" r="3.8"/>
+      <circle cx="130" cy="14" r="3.8"/>
+      <circle cx="20" cy="82" r="3.8"/>
+      <circle cx="52" cy="74" r="3.8"/>
+      <circle cx="84" cy="62" r="3.8"/>
+      <circle cx="112" cy="48" r="3.8"/>
+      <circle cx="134" cy="32" r="3.8"/>
+    </g>
+    <circle cx="106" cy="22" r="5" fill="#4FD8D2"/>
+    <circle cx="52" cy="74" r="4.5" fill="#F5B64C"/>
+  </g>
+
+  <!-- Wordmark: FLEXION -->
+  <g transform="translate(268 124) scale(1.42)" fill="none" stroke="#EFF6F8" stroke-width="12" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M0 0 V56 M0 0 H40 M0 28 H30"/>
+    <path d="M58 0 V56 H96"/>
+    <path d="M114 0 V56 M114 0 H152 M114 28 H146 M114 56 H152"/>
+    <path d="M170 0 L210 56 M210 0 L170 56"/>
+    <path d="M228 0 V56"/>
+    <rect x="250" y="0" width="46" height="56" rx="25"/>
+    <path d="M318 56 V0 L362 56 V0"/>
+  </g>
+
+  <text x="270" y="254" font-family="'Space Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="26" letter-spacing="0.2" fill="#EAF3F6">Soft-body flight simulation.</text>
+
+  <!-- Factual capability descriptors -->
+  <g font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing="1.4" fill="#8FAAB8">
+    <rect x="270" y="302" width="6" height="6" fill="#4FD8D2"/>
+    <text x="284" y="310">XPBD LATTICE</text>
+    <path d="M399 299 V313" stroke="#284150" stroke-width="1.2"/>
+    <rect x="411" y="302" width="6" height="6" fill="#4FD8D2"/>
+    <text x="425" y="310">LIFTING-LINE AERO</text>
+    <path d="M580 299 V313" stroke="#284150" stroke-width="1.2"/>
+    <rect x="592" y="302" width="6" height="6" fill="#F5B64C"/>
+    <text x="606" y="310">ELASTO-PLASTIC STRUCTURE</text>
+  </g>
+
+  <!-- Structural twin schematic: tapered, flexed wing lattice with 6 rib stations -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Airflow streamlines -->
+    <path d="M878 198 C1010 162 1150 142 1280 104 C1390 72 1500 42 1600 18" stroke="#4FD8D2" stroke-width="1.6" opacity="0.28"/>
+    <path d="M900 332 C1020 338 1120 300 1230 262 C1360 216 1480 172 1600 138" stroke="#4FD8D2" stroke-width="1.4" opacity="0.22"/>
+    <path d="M1030 136 C1120 122 1210 110 1300 88" stroke="#4FD8D2" stroke-width="1.2" opacity="0.16"/>
+
+    <!-- Rib diagonals and bay cross-braces -->
+    <g stroke="#6F8FA0" stroke-width="1.05" opacity="0.55">
+      <path d="M989 281 L925 291.5 M1087.8 257.4 L1029.6 267 M1193.1 229.1 L1140.6 237.7 M1304.7 195.9 L1258 203.6 M1422.8 157.9 L1381.8 164.6 M1547.2 115.2 L1512 120.9"/>
+      <path d="M929 304.5 L1087.8 257.4 M1033.2 278.8 L1193.1 229.1 M1143.9 248.3 L1304.7 195.9 M1261 213 L1422.8 157.9 M1384.4 173 L1547.2 115.2"/>
+      <path d="M936.5 291.5 L1080.6 233.8 M1029.6 267 L1186.5 207.8 M1140.6 237.7 L1298.9 176.9 M1258 203.6 L1417.7 141.3 M1381.8 164.6 L1542.8 100.9"/>
+    </g>
+
+    <!-- Span longerons and rib rings -->
+    <g stroke="#BBD3DE" stroke-width="1.7" opacity="0.9">
+      <path d="M989 281 L1087.8 257.4 L1193.1 229.1 L1304.7 195.9 L1422.8 157.9 L1547.2 115.2"/>
+      <path d="M981 255 L1080.6 233.8 L1186.5 207.8 L1298.9 176.9 L1417.7 141.3 L1542.8 100.9"/>
+      <path d="M929 304.5 L1033.2 278.8 L1143.9 248.3 L1261 213 L1384.4 173 L1514.2 128.1"/>
+      <path d="M925 291.5 L1029.6 267 L1140.6 237.7 L1258 203.6 L1381.8 164.6 L1512 120.9"/>
+    </g>
+    <g stroke="#BBD3DE" stroke-width="1.5" opacity="0.82">
+      <path d="M989 281 L981 255 L929 304.5 L925 291.5 Z"/>
+      <path d="M1087.8 257.4 L1080.6 233.8 L1029.6 267 L1033.2 278.8 Z"/>
+      <path d="M1193.1 229.1 L1186.5 207.8 L1140.6 237.7 L1143.9 248.3 Z"/>
+      <path d="M1304.7 195.9 L1298.9 176.9 L1258 203.6 L1261 213 Z"/>
+      <path d="M1422.8 157.9 L1417.7 141.3 L1381.8 164.6 L1384.4 173 Z"/>
+      <path d="M1547.2 115.2 L1542.8 100.9 L1512 120.9 L1514.2 128.1 Z"/>
+    </g>
+
+    <!-- Stress highlights -->
+    <path d="M1193.1 229.1 L1304.7 195.9" stroke="#56DDD3" stroke-width="2.4"/>
+    <path d="M1087.8 257.4 L1029.6 267" stroke="#F5B64C" stroke-width="2"/>
+
+    <!-- Nodes -->
+    <g fill="#07131C" stroke="#DCEBF0" stroke-width="1.3">
+      <circle cx="989" cy="281" r="2.8"/><circle cx="981" cy="255" r="2.8"/><circle cx="929" cy="304.5" r="2.8"/><circle cx="925" cy="291.5" r="2.8"/>
+      <circle cx="1087.8" cy="257.4" r="2.8"/><circle cx="1080.6" cy="233.8" r="2.8"/><circle cx="1033.2" cy="278.8" r="2.8"/><circle cx="1029.6" cy="267" r="2.8"/>
+      <circle cx="1193.1" cy="229.1" r="2.8"/><circle cx="1186.5" cy="207.8" r="2.8"/><circle cx="1143.9" cy="248.3" r="2.8"/><circle cx="1140.6" cy="237.7" r="2.8"/>
+      <circle cx="1304.7" cy="195.9" r="2.8"/><circle cx="1298.9" cy="176.9" r="2.8"/><circle cx="1261" cy="213" r="2.8"/><circle cx="1258" cy="203.6" r="2.8"/>
+      <circle cx="1422.8" cy="157.9" r="2.8"/><circle cx="1417.7" cy="141.3" r="2.8"/><circle cx="1384.4" cy="173" r="2.8"/><circle cx="1381.8" cy="164.6" r="2.8"/>
+      <circle cx="1547.2" cy="115.2" r="2.8"/><circle cx="1542.8" cy="100.9" r="2.8"/><circle cx="1514.2" cy="128.1" r="2.8"/><circle cx="1512" cy="120.9" r="2.8"/>
+    </g>
+    <circle cx="1193.1" cy="229.1" r="3.7" fill="#56DDD3"/>
+    <circle cx="1029.6" cy="267" r="3.5" fill="#F5B64C"/>
+    <circle cx="1304.7" cy="195.9" r="3.4" fill="#07131C" stroke="#56DDD3" stroke-width="1.8"/>
+  </g>
+
+  <text x="1000" y="56" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="13" letter-spacing="3" fill="#5EDAD3">AF-01 STRUCTURAL TWIN</text>
+  <text x="1000" y="78" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="11.5" letter-spacing="0.8" fill="#7F9DAC">209 nodes · 903 beams · 38 aero strips</text>
+  <path d="M1188 90 V142 L1191 218" fill="none" stroke="#31566A" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <path d="M92 378 H1508" stroke="#1B3342" stroke-width="1"/>
+  <text x="92" y="400" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="2.6" fill="#62808F">FLEXION · AF-01 KESTREL</text>
+  <text x="1508" y="400" text-anchor="end" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="2.6" fill="#62808F">SOFT-BODY AIRCRAFT SIMULATOR · PHYSICS CORE</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 160" width="600" height="160" role="img" aria-labelledby="flexionLogoTitle flexionLogoDesc">
+  <title id="flexionLogoTitle">FLEXION — soft-body flight simulation</title>
+  <desc id="flexionLogoDesc">FLEXION wordmark beside a flexed wing truss lattice with airflow lines, drawn on a dark graphite plaque.</desc>
+  <defs>
+    <linearGradient id="flexionLogoBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1822"/>
+      <stop offset="0.55" stop-color="#08141E"/>
+      <stop offset="1" stop-color="#0C1E2B"/>
+    </linearGradient>
+    <radialGradient id="flexionLogoGlow" cx="0.16" cy="0.42" r="0.62">
+      <stop offset="0" stop-color="#2BC4C9" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#2BC4C9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="160" rx="18" fill="url(#flexionLogoBg)"/>
+  <rect width="600" height="160" rx="18" fill="url(#flexionLogoGlow)"/>
+  <rect x="0.75" y="0.75" width="598.5" height="158.5" rx="17.25" fill="none" stroke="#1E3949" stroke-width="1.5"/>
+
+  <!-- Flexed wing lattice and airflow mark -->
+  <g transform="translate(22 34)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M2 88 C34 96 72 90 102 72 C120 61 136 50 154 42" stroke="#4FD8D2" stroke-width="2" opacity="0.55"/>
+    <path d="M8 70 C34 74 62 70 86 58" stroke="#4FD8D2" stroke-width="1.6" opacity="0.3"/>
+
+    <g stroke="#DCE9EE" stroke-width="2.6">
+      <path d="M20 50 L48 42 L78 32 L106 22 L130 14"/>
+      <path d="M20 82 L52 74 L84 62 L112 48 L134 32"/>
+      <path d="M20 50 L20 82 M48 42 L52 74 M78 32 L84 62 M106 22 L112 48 M130 14 L134 32"/>
+    </g>
+    <g stroke="#8FAEBD" stroke-width="1.9">
+      <path d="M20 50 L52 74 M48 42 L84 62 M78 32 L112 48 M106 22 L134 32"/>
+    </g>
+    <path d="M48 42 L84 62" stroke="#F5B64C" stroke-width="2.4"/>
+    <path d="M78 32 L106 22" stroke="#4FD8D2" stroke-width="2.8"/>
+
+    <g fill="#07131C" stroke="#E6F1F5" stroke-width="1.8">
+      <circle cx="20" cy="50" r="3.4"/>
+      <circle cx="48" cy="42" r="3.4"/>
+      <circle cx="78" cy="32" r="3.4"/>
+      <circle cx="106" cy="22" r="3.4"/>
+      <circle cx="130" cy="14" r="3.4"/>
+      <circle cx="20" cy="82" r="3.4"/>
+      <circle cx="52" cy="74" r="3.4"/>
+      <circle cx="84" cy="62" r="3.4"/>
+      <circle cx="112" cy="48" r="3.4"/>
+      <circle cx="134" cy="32" r="3.4"/>
+    </g>
+    <circle cx="106" cy="22" r="4.3" fill="#4FD8D2"/>
+    <circle cx="52" cy="74" r="3.9" fill="#F5B64C"/>
+  </g>
+
+  <path d="M184 30 V130" stroke="#1F3B4C" stroke-width="1.5"/>
+
+  <!-- Vector wordmark: FLEXION -->
+  <g transform="translate(193 35) scale(1.03)" fill="none" stroke="#EFF6F8" stroke-width="12" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M0 0 V56 M0 0 H40 M0 28 H30"/>
+    <path d="M58 0 V56 H96"/>
+    <path d="M114 0 V56 M114 0 H152 M114 28 H146 M114 56 H152"/>
+    <path d="M170 0 L210 56 M210 0 L170 56"/>
+    <path d="M228 0 V56"/>
+    <rect x="250" y="0" width="46" height="56" rx="25"/>
+    <path d="M318 56 V0 L362 56 V0"/>
+  </g>
+
+  <text x="195" y="126" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="10.5" letter-spacing="5.2" fill="#7F9FAF">SOFT-BODY FLIGHT SIMULATION</text>
+</svg>
