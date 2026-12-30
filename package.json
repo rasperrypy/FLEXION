@@ -1,0 +1,28 @@
+{
+  "name": "flexion",
+  "version": "0.1.0",
+  "description": "FLEXION — soft-body aircraft simulator physics core",
+  "license": "MIT",
+  "private": false,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && vite build --config scripts/ci_vite.lib.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "ci:smoke": "tsx scripts/ci_smoke.ts",
+    "bench": "tsx scripts/bench.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.10",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "tsx": "^4.23.18",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.6",
+    "vitest": "^4.0.0"
+  }
+}
