@@ -16,9 +16,9 @@ physics preview; this table will be updated as later releases ship.
 ## Reporting a vulnerability
 
 Please report suspected vulnerabilities privately through
-[GitHub Security Advisories](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)
-for this repository (**Security → Report a vulnerability**). Do not open a public issue for a
-security problem.
+[GitHub Security Advisories](https://github.com/rasperrypy/FLEXION/security/advisories/new) for this
+repository (**Security → Report a vulnerability**). Do not open a public issue for a security
+problem.
 
 Include the affected version or commit, steps to reproduce, impact, and any suggested fix. We aim
 to acknowledge reports within a few days, but this is a volunteer project and response times are

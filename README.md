@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2f6f7e.svg"></a>
+  <a href="https://github.com/rasperrypy/FLEXION/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/rasperrypy/FLEXION/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178c6.svg">
   <img alt="Node 20+" src="https://img.shields.io/badge/Node-20%2B-3c873a.svg">
   <img alt="Vitest" src="https://img.shields.io/badge/tested%20with-Vitest-6da13a.svg">
@@ -111,7 +112,7 @@ Details and constants: [docs/physics.md](docs/physics.md) and [docs/aerodynamics
 Requirements: **Node.js 20 or newer** and npm. The project was developed and measured on Node 24.15.
 
 ```bash
-git clone <repository-url> FLEXION
+git clone https://github.com/rasperrypy/FLEXION.git
 cd FLEXION
 npm install
 ```
