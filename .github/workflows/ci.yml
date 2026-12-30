@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typecheck:
+    name: Typecheck & static analysis
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript strict typecheck
+        run: npm run typecheck
+
+  tests:
+    name: Unit & regression tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Vitest suite
+        run: npm test
+
+  physics-smoke:
+    name: Headless physics integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run all scenarios (runway, cruise, stall, crosswind, crash, rig)
+        run: npx tsx scripts/ci_smoke.ts
+
+  build-physics:
+    name: Build physics bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: [typecheck, tests]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # The browser interface does not exist yet. `npm run build` typechecks and
+      # builds the real headless physics ES library bundle.
+      - name: Build physics library bundle
+        run: npm run build
+
+      - name: Verify bundle
+        run: test -s dist-physics/flexion-physics.js
+
+      - name: Upload physics bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: flexion-physics-${{ github.sha }}
+          path: |
+            dist-physics/
+          retention-days: 14
+          if-no-files-found: error
+
+  hygiene:
+    name: Repository hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Reject tracked build output and local files
+        shell: bash
+        run: |
+          set -euo pipefail
+          bad=$(git ls-files | grep -E '(^|/)(node_modules|dist|dist-physics|\.tmp-research|\.freebuff|coverage)/|(^|/)\.env$' || true)
+          if [ -n "$bad" ]; then
+            echo "Tracked generated or local files:"
+            echo "$bad"
+            exit 1
+          fi
+          echo "No generated or local files are tracked."
+
+      - name: Check for common secret patterns
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git grep -nEI '(BEGIN (RSA|EC|OPENSSH) PRIVATE KEY|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,})' -- . ':!package-lock.json'; then
+            echo "Potential secret pattern detected."
+            exit 1
+          fi
+          echo "No common secret patterns found."

@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a capability or improvement for FLEXION.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: What is missing or difficult today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the behaviour you want. Note whether it touches the physics core, tooling, CI, or future interface work.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Likely area
+      options:
+        - Physics / simulation
+        - Aerodynamics / structures
+        - Tooling / validation
+        - CI / release / repository
+        - Future 3D interface
+        - Documentation
+        - Unclear
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How can we measure that this is complete? Include tests or scenarios where possible.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: This request is based on the current repository state, not on unbuilt features.
+          required: true
+        - label: I searched existing issues and the roadmap for a duplicate.
+          required: true

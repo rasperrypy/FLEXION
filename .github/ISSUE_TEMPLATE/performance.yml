@@ -1,0 +1,65 @@
+name: Performance issue
+description: Report slow simulation, high per-frame cost, or a performance regression.
+title: "[Performance]: "
+labels:
+  - performance
+  - needs-validation
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Physics step (`physicsMs`)
+        - Aerodynamics solve / lifting-line iterations
+        - Soft-body solver (substeps / iterations)
+        - Scenario startup or loading
+        - Tests or CI time
+        - Future 3D rendering integration
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: scenario
+    attributes:
+      label: Scenario or benchmark
+      placeholder: e.g. `npx tsx scripts/bench.ts`
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware and runtime
+      description: CPU, OS, Node version, and whether this was headless or in a browser.
+    validations:
+      required: true
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Measurement and result
+      description: State the metric, sample count, and observed value. A single frame is not enough.
+      placeholder: |
+        Metric: physicsMs per 1/60 s step
+        Samples: 600
+        Result: median 8.2 ms, p95 11.4 ms
+    validations:
+      required: true
+  - type: textarea
+    id: baseline
+    attributes:
+      label: Baseline or comparison
+      description: Was this faster on an earlier commit? Include the commit if known.
+  - type: textarea
+    id: profile
+    attributes:
+      label: Profile or logs
+      description: Paste profiler output or relevant logs if available.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I measured on the latest `main` with a repeatable command.
+          required: true
+        - label: I included the hardware and runtime details.
+          required: true

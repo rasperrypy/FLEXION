@@ -1,0 +1,78 @@
+name: Physics or simulation issue
+description: Report unrealistic, unstable, or incorrect simulation behaviour.
+title: "[Physics]: "
+labels:
+  - physics
+  - needs-validation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for solver stability, lift/drag, stall, structural loads,
+        plasticity, fatigue, propeller, gear, or contact problems. Numbers and
+        reproduction commands are more useful than a general description.
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - Soft-body solver / XPBD
+        - Lifting-line aerodynamics
+        - Stall / separation model
+        - Structural loads / plasticity / fracture
+        - Propeller / propulsion
+        - Ground contact / landing gear
+        - Atmosphere / wind / turbulence
+        - Multiple domains
+    validations:
+      required: true
+  - type: input
+    id: scenario
+    attributes:
+      label: Scenario or script
+      placeholder: e.g. `npx tsx scripts/tune.ts cruise 10` or `stall` scenario
+    validations:
+      required: true
+  - type: textarea
+    id: parameters
+    attributes:
+      label: Conditions
+      description: Aircraft state, speed, altitude, AoA, weather, control input, solver settings.
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behaviour and measurements
+      description: Include lift, drag, AoA, G-load, stress, broken beams, or logs.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected physical behaviour
+      description: Explain the expected trend or value and the reasoning or reference behind it.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Paste a script or list exact edits needed to reproduce.
+  - type: dropdown
+    id: stability
+    attributes:
+      label: Is the simulation numerically unstable?
+      options:
+        - "No: finite results but physically wrong"
+        - "Yes: NaN, explosion, or solver divergence"
+        - Unsure
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran the latest `main` and included the command used.
+          required: true
+        - label: I did not hide failed checks or loosen tolerances to make a test pass.
+          required: true

@@ -1,0 +1,77 @@
+name: Bug report
+description: Report a reproducible defect in FLEXION.
+title: "[Bug]: "
+labels:
+  - bug
+  - needs-validation
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting a problem. Please give enough detail that another
+        person can reproduce it from a clean checkout.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is wrong, in one or two sentences?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Physics core / solver
+        - Aerodynamics / stall model
+        - Structural mechanics / materials
+        - Propulsion / propeller
+        - Scenarios / controls
+        - Scripts / tooling
+        - CI / release
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the exact command, script, or scenario.
+      placeholder: |
+        1. Run `npx tsx scripts/...`
+        2. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include telemetry values, console output, or a log excerpt if possible.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Commit or version
+      placeholder: e.g. main at a1b2c3d, or v0.2.0
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: OS, Node version, browser if relevant
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues for a duplicate.
+          required: true
+        - label: I can reproduce this on the latest `main`.
+          required: true
