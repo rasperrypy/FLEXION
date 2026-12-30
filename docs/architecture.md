@@ -9,18 +9,18 @@ need.
 
 ## Source layout
 
-| Path | Role |
-| --- | --- |
-| `src/physics/FlightSimulator.ts` | Runtime facade. Owns the aircraft, atmosphere, scenario state, controls/assist, rig, telemetry, alerts and events. |
-| `src/physics/SoftBody.ts` | Node/beam lattice, typed-array XPBD solver, ground contact and friction, once-per-frame material update, break events. |
-| `src/physics/Aerodynamics.ts` | Section coefficient model, trailing-wake horseshoe influence, lifting-line fixed-point solve, strip forces, blade-element propeller, slipstream and fuselage drag. |
-| `src/physics/Aircraft.ts` | Procedural builder for the AF-01 Kestrel: nodes, beams, masses, gear, propeller, control surfaces and aerodynamic strips. |
-| `src/physics/Atmosphere.ts` | ISA atmosphere, mean wind, terrain-relative shear, Ornstein–Uhlenbeck gusts, discrete gust fronts, weather presets. |
-| `src/physics/World.ts` | Analytic test range: runway, airfield, coast, sea and mountains; ground sampler for the solver. |
-| `src/physics/materials.ts` | Effective material definitions and per-beam material parameters. |
-| `src/tests/` | Vitest tests. |
-| `scripts/` | Curated headless runners, benchmarks, CI smoke checks and library build config. |
-| `docs/research.md` | Historical background research and original design notes. |
+| Path                             | Role                                                                                                                                                               |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/physics/FlightSimulator.ts` | Runtime facade. Owns the aircraft, atmosphere, scenario state, controls/assist, rig, telemetry, alerts and events.                                                 |
+| `src/physics/SoftBody.ts`        | Node/beam lattice, typed-array XPBD solver, ground contact and friction, once-per-frame material update, break events.                                             |
+| `src/physics/Aerodynamics.ts`    | Section coefficient model, trailing-wake horseshoe influence, lifting-line fixed-point solve, strip forces, blade-element propeller, slipstream and fuselage drag. |
+| `src/physics/Aircraft.ts`        | Procedural builder for the AF-01 Kestrel: nodes, beams, masses, gear, propeller, control surfaces and aerodynamic strips.                                          |
+| `src/physics/Atmosphere.ts`      | ISA atmosphere, mean wind, terrain-relative shear, Ornstein–Uhlenbeck gusts, discrete gust fronts, weather presets.                                                |
+| `src/physics/World.ts`           | Analytic test range: runway, airfield, coast, sea and mountains; ground sampler for the solver.                                                                    |
+| `src/physics/materials.ts`       | Effective material definitions and per-beam material parameters.                                                                                                   |
+| `src/tests/`                     | Vitest tests.                                                                                                                                                      |
+| `scripts/`                       | Curated headless runners, benchmarks, CI smoke checks and library build config.                                                                                    |
+| `docs/research.md`               | Historical background research and original design notes.                                                                                                          |
 
 The AF-01 builder currently produces 209 nodes, 927 beams and 38 aerodynamic strips with a total mass
 of 1,000 kg. `src/tests/core.test.ts` checks the lower bounds and mass.
@@ -55,7 +55,7 @@ coastal noise, foothills and ridged mountains outside it.
    surface commands. Actuator targets are rate-limited.
 4. **Solver frame.** Node force accumulators are cleared; rig loads are applied if the load rig is
    active. `SoftBody.step` runs `SUBSTEPS = 24` substeps with `SOLVER_ITERATIONS = 8`.
-   - Every fourth substep (`AERO_EVERY = 4`), the live strip and prop geometry is refreshed, nose
+   - Every sixth substep (`AERO_EVERY = 6`, 144 Hz), the live strip and prop geometry is refreshed, nose
      steering is applied, and `Aerodynamics.compute(..., subDt * AERO_EVERY, true)` writes forces
      into node `aero` accumulators. Those forces are held for the following substeps.
    - Each substep solves beam constraints and contacts, then applies ground friction.
@@ -67,16 +67,16 @@ coastal noise, foothills and ridged mountains outside it.
 
 ## Key constants
 
-| Constant | Value | Location |
-| --- | --- | --- |
-| `FIXED_DT` | `1/60 s` | `FlightSimulator.ts` |
-| `SUBSTEPS` | 24 | `FlightSimulator.ts` |
-| `SOLVER_ITERATIONS` | 8 | `FlightSimulator.ts` |
-| `AERO_EVERY` | 4 substeps | `FlightSimulator.ts` |
-| Aero fixed-point iterations | 110 | `Aerodynamics.ts` |
-| Aero relaxation | 0.03 | `Aerodynamics.ts` |
-| AF-01 target mass | 1,000 kg | `Aircraft.ts` |
-| Design limit / ultimate factor | 4.4 g / 1.5 | `Aircraft.ts` |
+| Constant                       | Value                    | Location             |
+| ------------------------------ | ------------------------ | -------------------- |
+| `FIXED_DT`                     | `1/60 s`                 | `FlightSimulator.ts` |
+| `SUBSTEPS`                     | 24                       | `FlightSimulator.ts` |
+| `SOLVER_ITERATIONS`            | 8                        | `FlightSimulator.ts` |
+| `AERO_EVERY`                   | 6 substeps (144 Hz aero) | `FlightSimulator.ts` |
+| Aero fixed-point iterations    | 110                      | `Aerodynamics.ts`    |
+| Aero relaxation                | 0.03                     | `Aerodynamics.ts`    |
+| AF-01 target mass              | 1,000 kg                 | `Aircraft.ts`        |
+| Design limit / ultimate factor | 4.4 g / 1.5              | `Aircraft.ts`        |
 
 ## Physics and rendering synchronization
 
@@ -117,10 +117,10 @@ there is no automatic drain method yet.
 
 ## Known architectural limits
 
-- The aerodynamic solve repeats up to six times per frame and uses 110 fixed-point iterations. This
+- The aerodynamic solve repeats up to four times per frame and uses 110 fixed-point iterations. This
   is the main cost to address before real-time rendering.
 - The material update runs once per frame, while strain is integrated inside substeps. Very fast
   impacts are therefore resolved by the substep contact solver but damage is sampled at frame rate.
-- Aeroelastic coupling has no explicit lag or hysteresis; loads update at 240 Hz on the current
+- Aeroelastic coupling has no explicit lag or hysteresis; loads update at 144 Hz on the current
   structural state.
 - The aerodynamic wake is fixed at each solve; it does not roll up or persist between frames.

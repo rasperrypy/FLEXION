@@ -3,15 +3,15 @@
 These documents describe the software that exists in this repository today. Planned work is marked
 as planned. For the project overview, start with the [README](../README.md).
 
-| Document | What it covers |
-| --- | --- |
-| [Architecture](architecture.md) | Source layout, coordinate system, frame loop, data flow and the contract for a future view layer. |
-| [Physics engine](physics.md) | Node/beam lattice, XPBD substeps, materials, plasticity, damage, fatigue, fracture, ground contact and the load rig. |
-| [Aerodynamics](aerodynamics.md) | Lifting-line solver, section model, smooth stall blend, controls, propeller and atmosphere. |
-| [Simulation](simulation.md) | Scenarios, flight assistance, public API, telemetry, alerts, log and event queues. |
-| [Testing](testing.md) | Test suite, headless scripts, regression strategy and known validation gaps. |
-| [Performance](performance.md) | Measured solver cost, measurement method and current limits. |
-| [Build and release](build-and-release.md) | Toolchain, scripts, CI checks, versioning and the iteration maintenance cycle. |
+| Document                                  | What it covers                                                                                                       |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| [Architecture](architecture.md)           | Source layout, coordinate system, frame loop, data flow and the contract for a future view layer.                    |
+| [Physics engine](physics.md)              | Node/beam lattice, XPBD substeps, materials, plasticity, damage, fatigue, fracture, ground contact and the load rig. |
+| [Aerodynamics](aerodynamics.md)           | Lifting-line solver, section model, smooth stall blend, controls, propeller and atmosphere.                          |
+| [Simulation](simulation.md)               | Scenarios, flight assistance, public API, telemetry, alerts, log and event queues.                                   |
+| [Testing](testing.md)                     | Test suite, headless scripts, regression strategy and known validation gaps.                                         |
+| [Performance](performance.md)             | Measured solver cost, measurement method and current limits.                                                         |
+| [Build and release](build-and-release.md) | Toolchain, scripts, CI checks, versioning and the iteration maintenance cycle.                                       |
 
 ## Current scope
 

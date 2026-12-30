@@ -5,14 +5,7 @@
  * `E` to get EA stiffness. Thin skins use a lower compression yield factor to
  * represent local buckling before material failure (NACA TN 786).
  */
-export type MaterialName =
-  | 'carbonSpar'
-  | 'carbonSkin'
-  | 'rib'
-  | 'frame'
-  | 'stringer'
-  | 'joint'
-  | 'gear';
+export type MaterialName = 'carbonSpar' | 'carbonSkin' | 'rib' | 'frame' | 'stringer' | 'joint' | 'gear';
 
 export interface MaterialDef {
   name: MaterialName;

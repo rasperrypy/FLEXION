@@ -147,9 +147,9 @@ export class Atmosphere {
       this.hasSpare = false;
       return this.spareNormal;
     }
-    let u = 0;
-    let v = 0;
-    let s = 0;
+    let u: number;
+    let v: number;
+    let s: number;
     do {
       u = this.rng() * 2 - 1;
       v = this.rng() * 2 - 1;
@@ -170,7 +170,7 @@ export class Atmosphere {
     // ISA troposphere (0..11 km); clamp gently above.
     const h = Math.min(Math.max(altitude, -500), 11000);
     const T = 288.15 - 0.0065 * h + this.params.temperatureOffsetC;
-    const p = 101325 * Math.pow(Math.max(0.05, 1 - 0.0065 * h / 288.15), 5.25588);
+    const p = 101325 * Math.pow(Math.max(0.05, 1 - (0.0065 * h) / 288.15), 5.25588);
     this.temperature = T;
     this.pressure = p;
     this.density = p / (287.058 * T);
@@ -263,6 +263,6 @@ export class Atmosphere {
 export function standardDensity(altitude: number): number {
   const h = Math.min(Math.max(altitude, 0), 11000);
   const T = 288.15 - 0.0065 * h;
-  const p = 101325 * Math.pow(1 - 0.0065 * h / 288.15, 5.25588);
+  const p = 101325 * Math.pow(1 - (0.0065 * h) / 288.15, 5.25588);
   return p / (287.058 * T);
 }

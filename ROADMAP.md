@@ -6,12 +6,12 @@ This roadmap records the real state of the project. Items are marked as **Done**
 
 ## Status legend
 
-| Status | Meaning |
-| --- | --- |
-| **Done** | Implemented in the repository and covered by the validation harness. |
-| **In progress** | Partly implemented or awaiting final repository verification. |
-| **Planned** | Designed but not started. No code exists yet. |
-| **Research** | Open question; no implementation decision has been made. |
+| Status          | Meaning                                                              |
+| --------------- | -------------------------------------------------------------------- |
+| **Done**        | Implemented in the repository and covered by the validation harness. |
+| **In progress** | Partly implemented or awaiting final repository verification.        |
+| **Planned**     | Designed but not started. No code exists yet.                        |
+| **Research**    | Open question; no implementation decision has been made.             |
 
 ## Physics core preview — v0.1.0
 

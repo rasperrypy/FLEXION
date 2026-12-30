@@ -16,14 +16,14 @@ updates:
           - vite
           - vitest
           - tsx
-          - "@types/*"
+          - '@types/*'
       three:
         patterns:
           - three
-          - "@types/three"
+          - '@types/three'
       fontsource:
         patterns:
-          - "@fontsource-variable/*"
+          - '@fontsource-variable/*'
 
   - package-ecosystem: github-actions
     directory: /
@@ -39,4 +39,4 @@ updates:
     groups:
       github-actions:
         patterns:
-          - "*"
+          - '*'

@@ -12,7 +12,7 @@ Closes #
 
 <!-- Key files, algorithms, data structures, and design decisions. -->
 
-- 
+-
 
 ## Tests performed
 

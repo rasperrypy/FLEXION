@@ -1,0 +1,9 @@
+package-lock.json
+node_modules/
+dist/
+dist-physics/
+coverage/
+assets/
+.freebuff/
+.tmp-research/
+docs/research.md

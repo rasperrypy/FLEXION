@@ -38,14 +38,14 @@ the solver and aerodynamics.
 
 ## Checks
 
-| Change | Minimum checks |
-| --- | --- |
-| Docs or templates only | Proofread links and code references. |
-| TypeScript code | `npm run typecheck`, `npm test` |
-| Solver, materials, contacts | `npm run typecheck`, `npm test`, `npm run ci:smoke`, plus `scripts/tune.ts` runs for the affected scenarios |
-| Aerodynamics or propeller | `npm run typecheck`, `npm test`, plus lift/drag or scenario evidence from `npm run ci:smoke` or `scripts/tune.ts` |
-| Scenario, assist or controls | `npm run typecheck`, `npm test`, and before/after tables from `scripts/tune.ts` |
-| Performance | `npm run bench` before and after, with the machine and Node version noted |
+| Change                       | Minimum checks                                                                                                    |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Docs or templates only       | Proofread links and code references.                                                                              |
+| TypeScript code              | `npm run typecheck`, `npm test`                                                                                   |
+| Solver, materials, contacts  | `npm run typecheck`, `npm test`, `npm run ci:smoke`, plus `scripts/tune.ts` runs for the affected scenarios       |
+| Aerodynamics or propeller    | `npm run typecheck`, `npm test`, plus lift/drag or scenario evidence from `npm run ci:smoke` or `scripts/tune.ts` |
+| Scenario, assist or controls | `npm run typecheck`, `npm test`, and before/after tables from `scripts/tune.ts`                                   |
+| Performance                  | `npm run bench` before and after, with the machine and Node version noted                                         |
 
 For physics changes, include the measured quantities in the pull request: lift coefficient versus
 angle of attack, stress or plastic strain, altitude or heading over time, broken beam count, or

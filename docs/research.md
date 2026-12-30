@@ -1,5 +1,10 @@
-# AeroFlex — Research and Technical Design
+# FLEXION (formerly AeroFlex) — Research and Technical Design
 
+> **Historical document — superseded.** This is the pre-implementation research record. It uses the
+> early working name AeroFlex and early design constants (for example 8 substeps and 2 constraint
+> iterations). Current architecture and constants are in [architecture.md](architecture.md),
+> [physics.md](physics.md) and [aerodynamics.md](aerodynamics.md).
+>
 > Status: written before implementation. This document records what the references actually say, what we observed in NASA test photography, the resulting engineering decisions, and the implementation roadmap.
 
 ## 1. Reference Findings

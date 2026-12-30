@@ -46,19 +46,19 @@ in code, with 209 nodes, 927 beams and 38 aerodynamic strips.
 
 ## Implemented capabilities
 
-| Area | What is implemented |
-| --- | --- |
-| **Soft-body solver** | Node/beam lattice integrated with small-step XPBD. 24 substeps and 8 solver iterations per 1/60 s frame. Typed-array hot loop. |
-| **Material response** | Seven effective materials (CFRP spar, CFRP skin, composite rib, aluminium frame, aluminium stringer, steel joint, spring-steel gear). Elastic range, compressive buckling factors, 1D plastic return mapping with linear hardening, damage softening, half-cycle fatigue and ductile/ultimate fracture. |
-| **Aerodynamics** | Nonlinear lifting-line over 38 strips with trailing-leg horseshoe wakes, a 3/4-chord collocation point, mutual wing/tail/fin interference and wake carry-over. Stall is a smooth blend from the attached lift curve to flat-plate flow. |
-| **Controls** | Ailerons, elevator, rudder and flaps deflect trailing-edge strip sections. Control surface rates and deflections are limited. |
-| **Propulsion** | Blade-element 3-blade propeller with radial elements, constant-speed pitch governor, engine power/torque limits, slipstream and torque reaction on the engine ring. |
-| **Atmosphere** | ISA density and speed of sound, mean wind, terrain-relative wind shear, Ornstein–Uhlenbeck turbulence and discrete gust fronts. Seeded RNG for reproducible runs. |
-| **Ground and gear** | Heightfield contact with runway, terrain and water. Normal-load Coulomb friction, lateral tyre grip, rolling resistance, main-wheel braking, nose-wheel steering and a three-point gear stance. |
-| **Flight scenarios** | Runway takeoff, cruise, stall recovery, crosswind approach, wing load rig and crash impact. All run headlessly without a browser. |
-| **Flight assistance** | Stability augmentation through the real control surfaces: roll bank hold, pitch damping with vertical-speed hold, landing-configuration approach hold, yaw damper and ground heading hold. |
-| **Structural test rig** | Pinned fuselage, distributed wing loads, automatic ramp through 100/120/150/175/200% design limit load with checkpoint recording. |
-| **Instrumentation** | Per-frame telemetry (air data, attitude, rates, g-load, structural integrity, stress, plastic/fatigue counts, stall severity, rig state), alerts, event log and FX events for a future view layer. |
+| Area                    | What is implemented                                                                                                                                                                                                                                                                                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Soft-body solver**    | Node/beam lattice integrated with small-step XPBD. 24 substeps and 8 solver iterations per 1/60 s frame. Typed-array hot loop.                                                                                                                                                                          |
+| **Material response**   | Seven effective materials (CFRP spar, CFRP skin, composite rib, aluminium frame, aluminium stringer, steel joint, spring-steel gear). Elastic range, compressive buckling factors, 1D plastic return mapping with linear hardening, damage softening, half-cycle fatigue and ductile/ultimate fracture. |
+| **Aerodynamics**        | Nonlinear lifting-line over 38 strips with trailing-leg horseshoe wakes, a 3/4-chord collocation point, mutual wing/tail/fin interference and wake carry-over. Stall is a smooth blend from the attached lift curve to flat-plate flow.                                                                 |
+| **Controls**            | Ailerons, elevator, rudder and flaps deflect trailing-edge strip sections. Control surface rates and deflections are limited.                                                                                                                                                                           |
+| **Propulsion**          | Blade-element 3-blade propeller with radial elements, constant-speed pitch governor, engine power/torque limits, slipstream and torque reaction on the engine ring.                                                                                                                                     |
+| **Atmosphere**          | ISA density and speed of sound, mean wind, terrain-relative wind shear, Ornstein–Uhlenbeck turbulence and discrete gust fronts. Seeded RNG for reproducible runs.                                                                                                                                       |
+| **Ground and gear**     | Heightfield contact with runway, terrain and water. Normal-load Coulomb friction, lateral tyre grip, rolling resistance, main-wheel braking, nose-wheel steering and a three-point gear stance.                                                                                                         |
+| **Flight scenarios**    | Runway takeoff, cruise, stall recovery, crosswind approach, wing load rig and crash impact. All run headlessly without a browser.                                                                                                                                                                       |
+| **Flight assistance**   | Stability augmentation through the real control surfaces: roll bank hold, pitch damping with vertical-speed hold, landing-configuration approach hold, yaw damper and ground heading hold.                                                                                                              |
+| **Structural test rig** | Pinned fuselage, distributed wing loads, automatic ramp through 100/120/150/175/200% design limit load with checkpoint recording.                                                                                                                                                                       |
+| **Instrumentation**     | Per-frame telemetry (air data, attitude, rates, g-load, structural integrity, stress, plastic/fatigue counts, stall severity, rig state), alerts, event log and FX events for a future view layer.                                                                                                      |
 
 ---
 
@@ -89,7 +89,7 @@ The full module map, coordinate system, loop order and data flow are in
 1. `FlightSimulator.step(dt)` clamps the frame step to 1/60 s (accepted range 1/240–1/30 s) and advances time.
 2. The centre-of-mass velocity and position are sampled. `Atmosphere.update` refreshes ISA density, mean wind and gusts.
 3. `applyControls` smooths stick inputs, drives actuators, brakes, nose-wheel steering, and (when enabled) the stability assist.
-4. `SoftBody.step` runs 24 substeps in the fixed substep loop. Every 4th substep (`AERO_EVERY = 4`) the aircraft updates its live strip geometry and `Aerodynamics.compute` applies forces to the nodes.
+4. `SoftBody.step` runs 24 substeps in the fixed substep loop. Every 6th substep (`AERO_EVERY = 6`, 144 Hz) the aircraft updates its live strip geometry and `Aerodynamics.compute` applies forces to the nodes.
 5. During each substep, XPBD resolves beam constraints, drag damping, and ground contacts. Wheel friction uses the accumulated normal load.
 6. After all substeps, the material update runs once per frame: elastic/plastic return mapping, damage, fatigue and fracture.
 7. Events are drained, telemetry is updated, alerts are evaluated, and events are queued for the view layer.
@@ -122,6 +122,8 @@ There is no web page to open yet. Use the headless scripts below to run the simu
 
 ```bash
 npm run typecheck     # tsc --noEmit, strict TypeScript
+npm run lint          # ESLint over src/ and scripts/
+npm run format:check  # Prettier formatting check
 npm test              # Vitest unit and regression tests (6 files, 17 tests)
 npm run ci:smoke      # headless integration check across all six scenarios
 npm run build         # typecheck + ES physics library bundle in dist-physics/
@@ -159,14 +161,14 @@ increases throttle.
 
 ### Scenarios
 
-| ID | Purpose | Setup |
-| --- | --- | --- |
-| `runway` | Takeoff | Parked on Runway 09 with engine warm, brakes set, three wheels on the ground. |
-| `cruise` | Free flight | Trimmed level flight near 820 m with stability assist on and live wind and turbulence. |
-| `stall` | Stall recovery | Flaps half, nose high and slow, assist off. Unload the wing and recover. |
-| `crosswind` | Approach and landing | Short final with a 9 m/s left crosswind, flaps and assisted approach. |
-| `rig` | Static wing test | Pinned fuselage, distributed upward wing loads, automatic ramp to 150% design limit load. |
-| `crash` | Impact test | Steep descent into the terrain with engine off, to exercise plastic collapse and breakup. |
+| ID          | Purpose              | Setup                                                                                     |
+| ----------- | -------------------- | ----------------------------------------------------------------------------------------- |
+| `runway`    | Takeoff              | Parked on Runway 09 with engine warm, brakes set, three wheels on the ground.             |
+| `cruise`    | Free flight          | Trimmed level flight near 820 m with stability assist on and live wind and turbulence.    |
+| `stall`     | Stall recovery       | Flaps half, nose high and slow, assist off. Unload the wing and recover.                  |
+| `crosswind` | Approach and landing | Short final with a 9 m/s left crosswind, flaps and assisted approach.                     |
+| `rig`       | Static wing test     | Pinned fuselage, distributed upward wing loads, automatic ramp to 150% design limit load. |
+| `crash`     | Impact test          | Steep descent into the terrain with engine off, to exercise plastic collapse and breakup. |
 
 Scenario parameters live in `src/physics/FlightSimulator.ts`. The starts, assist behaviour and
 structural outcomes are exercised by the regression suite in `src/tests/`.
@@ -186,19 +188,19 @@ runner, not an assertion suite. Regression tests live in `src/tests/`.
 
 ### Public API summary
 
-| Method | Function |
-| --- | --- |
-| `loadScenario(id)` | Rebuild the aircraft and load a scenario. Calls `onAircraftReplaced` for a view layer. |
-| `step(dt)` | Advance physics by one rendered frame. |
-| `setStickInputs(pitch, roll, yaw, throttleAxis?)` | Set pilot stick axes and optional throttle axis. |
-| `adjustThrottle(axis, dt)` / `setThrottleTarget(v)` | Change throttle target directly. |
-| `setBrake(held)` / `toggleParkingBrake()` | Wheel brakes and parking brake. |
-| `quickTakeoff()` | Runway only: release brakes and set takeoff power. |
-| `toggleEngine()`, `cycleFlaps()`, `setFlapsSetting(v)` | Engine and flap controls. |
-| `toggleAssist()`, `addTrim(delta)` | Stability assist and elevator trim. |
-| `togglePause()`, `setPaused(v)` | Pause state. |
-| `setWeatherPreset(id)`, `setWeatherParams(partial)` | Weather presets (`calm`, `breezy`, `gusty`, `storm`) and custom wind, turbulence and temperature. |
-| `setRigAutoRun(run, limitPct?)`, `setRigLoadTarget(pct)` | Load-rig control. |
+| Method                                                   | Function                                                                                          |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `loadScenario(id)`                                       | Rebuild the aircraft and load a scenario. Calls `onAircraftReplaced` for a view layer.            |
+| `step(dt)`                                               | Advance physics by one rendered frame.                                                            |
+| `setStickInputs(pitch, roll, yaw, throttleAxis?)`        | Set pilot stick axes and optional throttle axis.                                                  |
+| `adjustThrottle(axis, dt)` / `setThrottleTarget(v)`      | Change throttle target directly.                                                                  |
+| `setBrake(held)` / `toggleParkingBrake()`                | Wheel brakes and parking brake.                                                                   |
+| `quickTakeoff()`                                         | Runway only: release brakes and set takeoff power.                                                |
+| `toggleEngine()`, `cycleFlaps()`, `setFlapsSetting(v)`   | Engine and flap controls.                                                                         |
+| `toggleAssist()`, `addTrim(delta)`                       | Stability assist and elevator trim.                                                               |
+| `togglePause()`, `setPaused(v)`                          | Pause state.                                                                                      |
+| `setWeatherPreset(id)`, `setWeatherParams(partial)`      | Weather presets (`calm`, `breezy`, `gusty`, `storm`) and custom wind, turbulence and temperature. |
+| `setRigAutoRun(run, limitPct?)`, `setRigLoadTarget(pct)` | Load-rig control.                                                                                 |
 
 Telemetry fields, alerts, log and FX event contracts are described in
 [docs/simulation.md](docs/simulation.md).
@@ -244,16 +246,16 @@ See [ROADMAP.md](ROADMAP.md) for the staged plan. Planned items are not presente
 
 ## Documentation
 
-| Document | Contents |
-| --- | --- |
-| [docs/architecture.md](docs/architecture.md) | Modules, frames, coordinates, loop order, view-layer contract. |
-| [docs/physics.md](docs/physics.md) | XPBD solver, materials, plasticity, damage, fatigue, fracture, contacts, rig. |
-| [docs/aerodynamics.md](docs/aerodynamics.md) | Lifting-line solver, stall model, controls, propeller, atmosphere. |
-| [docs/simulation.md](docs/simulation.md) | Scenarios, assist logic, telemetry, events, public API. |
-| [docs/testing.md](docs/testing.md) | Tests, headless validation and acceptance metrics. |
-| [docs/performance.md](docs/performance.md) | Measured solver cost, method and limits. |
-| [docs/build-and-release.md](docs/build-and-release.md) | Toolchain, checks, versioning and release process. |
-| [docs/research.md](docs/research.md) | Historical background research and original design notes. |
+| Document                                               | Contents                                                                      |
+| ------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| [docs/architecture.md](docs/architecture.md)           | Modules, frames, coordinates, loop order, view-layer contract.                |
+| [docs/physics.md](docs/physics.md)                     | XPBD solver, materials, plasticity, damage, fatigue, fracture, contacts, rig. |
+| [docs/aerodynamics.md](docs/aerodynamics.md)           | Lifting-line solver, stall model, controls, propeller, atmosphere.            |
+| [docs/simulation.md](docs/simulation.md)               | Scenarios, assist logic, telemetry, events, public API.                       |
+| [docs/testing.md](docs/testing.md)                     | Tests, headless validation and acceptance metrics.                            |
+| [docs/performance.md](docs/performance.md)             | Measured solver cost, method and limits.                                      |
+| [docs/build-and-release.md](docs/build-and-release.md) | Toolchain, checks, versioning and release process.                            |
+| [docs/research.md](docs/research.md)                   | Historical background research and original design notes.                     |
 
 ---
 

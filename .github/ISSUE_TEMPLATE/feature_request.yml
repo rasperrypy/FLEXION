@@ -1,6 +1,6 @@
 name: Feature request
 description: Propose a capability or improvement for FLEXION.
-title: "[Feature]: "
+title: '[Feature]: '
 labels:
   - enhancement
 body:

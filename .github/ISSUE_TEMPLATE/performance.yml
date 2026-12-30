@@ -1,6 +1,6 @@
 name: Performance issue
 description: Report slow simulation, high per-frame cost, or a performance regression.
-title: "[Performance]: "
+title: '[Performance]: '
 labels:
   - performance
   - needs-validation

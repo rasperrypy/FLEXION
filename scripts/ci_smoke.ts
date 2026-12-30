@@ -48,12 +48,22 @@ function assertFiniteSim(sim: FlightSimulator, label: string): void {
   }
   const body = sim.aircraft.body;
   const badNode = body.nodes.find(
-    (n) => !finite(n.pos.x) || !finite(n.pos.y) || !finite(n.pos.z) || !finite(n.vel.x) || !finite(n.vel.y) || !finite(n.vel.z),
+    (n) =>
+      !finite(n.pos.x) ||
+      !finite(n.pos.y) ||
+      !finite(n.pos.z) ||
+      !finite(n.vel.x) ||
+      !finite(n.vel.y) ||
+      !finite(n.vel.z),
   );
   check(!badNode, `${label}: non-finite node state${badNode ? ` (${badNode.label})` : ''}`);
 }
 
-function run(scenario: ScenarioId, seconds: number, tick?: (sim: FlightSimulator, time: number) => void): FlightSimulator {
+function run(
+  scenario: ScenarioId,
+  seconds: number,
+  tick?: (sim: FlightSimulator, time: number) => void,
+): FlightSimulator {
   const sim = new FlightSimulator();
   sim.loadScenario(scenario);
   assertFiniteSim(sim, `${scenario}@t=0`);
@@ -99,8 +109,13 @@ function run(scenario: ScenarioId, seconds: number, tick?: (sim: FlightSimulator
     maxSeverity = Math.max(maxSeverity, s.telemetry.stallSeverity);
     maxStall = maxStall || s.telemetry.stall;
   });
-  console.log(`[stall] maxSeverity=${maxSeverity.toFixed(2)} stallFlag=${maxStall} broken=${sim.telemetry.brokenBeams}`);
-  check(maxSeverity > 0.1, `stall: scenario never reached a separated-flow state (max severity ${maxSeverity.toFixed(3)})`);
+  console.log(
+    `[stall] maxSeverity=${maxSeverity.toFixed(2)} stallFlag=${maxStall} broken=${sim.telemetry.brokenBeams}`,
+  );
+  check(
+    maxSeverity > 0.1,
+    `stall: scenario never reached a separated-flow state (max severity ${maxSeverity.toFixed(3)})`,
+  );
   check(maxStall, 'stall: telemetry.stall never became true');
   check(sim.telemetry.brokenBeams <= 4, `stall: unexpected structural failures (${sim.telemetry.brokenBeams})`);
 }
@@ -118,8 +133,13 @@ function run(scenario: ScenarioId, seconds: number, tick?: (sim: FlightSimulator
     if (i % 30 === 0) assertFiniteSim(sim, `crosswind@step=${i}`);
   }
   const t = sim.telemetry;
-  console.log(`[crosswind] 5s agl=${t.agl.toFixed(1)} beta=${t.betaDeg.toFixed(1)} bank=${t.bankDeg.toFixed(1)} broken=${t.brokenBeams}`);
-  check(t.agl < initialAgl + 1.5, `crosswind: approach did not descend (AGL ${initialAgl.toFixed(1)} -> ${t.agl.toFixed(1)})`);
+  console.log(
+    `[crosswind] 5s agl=${t.agl.toFixed(1)} beta=${t.betaDeg.toFixed(1)} bank=${t.bankDeg.toFixed(1)} broken=${t.brokenBeams}`,
+  );
+  check(
+    t.agl < initialAgl + 1.5,
+    `crosswind: approach did not descend (AGL ${initialAgl.toFixed(1)} -> ${t.agl.toFixed(1)})`,
+  );
   check(t.brokenBeams <= 4, `crosswind: approach caused structural failures (${t.brokenBeams} beams)`);
 }
 
@@ -127,7 +147,9 @@ function run(scenario: ScenarioId, seconds: number, tick?: (sim: FlightSimulator
 {
   const sim = run('crash', 5.5);
   const t = sim.telemetry;
-  console.log(`[crash] crashed=${sim.crashed} t.crashed=${t.crashed} broken=${t.brokenBeams} integrity=${t.integrity.toFixed(2)}`);
+  console.log(
+    `[crash] crashed=${sim.crashed} t.crashed=${t.crashed} broken=${t.brokenBeams} integrity=${t.integrity.toFixed(2)}`,
+  );
   check(sim.crashed && t.crashed, 'crash: impact was not registered on the simulator and telemetry');
   check(t.brokenBeams > 20, `crash: impact did not break enough structure (${t.brokenBeams} beams)`);
   check(t.integrity < 0.98, `crash: integrity did not drop (${t.integrity.toFixed(2)})`);

@@ -3,17 +3,7 @@ import { MATERIALS, type MaterialDef, type MaterialName } from './materials';
 import type { GroundSample, GroundSampler } from './World';
 
 export type ComponentId =
-  | 'fuselage'
-  | 'wingL'
-  | 'wingR'
-  | 'htailL'
-  | 'htailR'
-  | 'vtail'
-  | 'gearNose'
-  | 'gearL'
-  | 'gearR'
-  | 'engine'
-  | 'rig';
+  'fuselage' | 'wingL' | 'wingR' | 'htailL' | 'htailR' | 'vtail' | 'gearNose' | 'gearL' | 'gearR' | 'engine' | 'rig';
 
 export type NodeRole = 'structure' | 'wheel' | 'engine' | 'support';
 
@@ -261,13 +251,7 @@ export class SoftBody {
     return this.beamPair.has(key);
   }
 
-  addBeam(
-    a: number,
-    b: number,
-    materialName: MaterialName,
-    area: number,
-    options: AddBeamOptions = {},
-  ): number {
+  addBeam(a: number, b: number, materialName: MaterialName, area: number, options: AddBeamOptions = {}): number {
     if (a === b) throw new Error('Beam needs two distinct nodes');
     const pairKey = a < b ? `${a}:${b}` : `${b}:${a}`;
     const existing = this.beamPair.get(pairKey);
@@ -483,7 +467,7 @@ export class SoftBody {
     const apply = (v: Vector3) => {
       let x = v.x;
       let y = v.y * cr - v.z * sr;
-      let z = v.y * sr + v.z * cr;
+      const z = v.y * sr + v.z * cr;
       const x2 = x * cp - y * sp;
       const y2 = x * sp + y * cp;
       x = x2;
@@ -908,7 +892,7 @@ export class SoftBody {
                 let lx = vtx - fx * vf;
                 let ly = vty - fy * vf;
                 let lz = vtz - fz * vf;
-                const dvBase = normalLoad[i] * dt / m;
+                const dvBase = (normalLoad[i] * dt) / m;
                 const latSpeed = Math.sqrt(lx * lx + ly * ly + lz * lz);
                 const dvl = (g.water ? 0.5 : 0.85) * dvBase;
                 if (latSpeed > 1e-9 && dvl > 0) {
@@ -927,7 +911,7 @@ export class SoftBody {
                 vtz = fz * newVf + lz;
               } else {
                 const mu = g.water ? 1.4 : g.runway ? 0.5 : 0.58;
-                const dv = mu * (normalLoad[i] * dt / m);
+                const dv = mu * ((normalLoad[i] * dt) / m);
                 const tSpeed = Math.sqrt(vtx * vtx + vty * vty + vtz * vtz);
                 if (tSpeed > 1e-9 && dv > 0) {
                   const keep = Math.max(0, tSpeed - dv) / tSpeed;
@@ -1072,11 +1056,7 @@ export class SoftBody {
           const peakRatio = beam.cyclePeak / mat.ultimateStress;
           if (peakRatio > limit) {
             const effective = (peakRatio - limit) / (1 - limit);
-            const inc =
-              0.5 *
-              mat.fatigueRate *
-              Math.pow(effective, mat.fatigueExponent * 0.6) *
-              peakRatio;
+            const inc = 0.5 * mat.fatigueRate * Math.pow(effective, mat.fatigueExponent * 0.6) * peakRatio;
             beam.fatigueDamage = Math.min(1.2, beam.fatigueDamage + inc);
             beam.reversals++;
           }
@@ -1158,11 +1138,7 @@ export class SoftBody {
       beam: beam.id,
       component: beam.component,
       label: beam.label,
-      position: new Vector3(
-        (a.pos.x + b.pos.x) * 0.5,
-        (a.pos.y + b.pos.y) * 0.5,
-        (a.pos.z + b.pos.z) * 0.5,
-      ),
+      position: new Vector3((a.pos.x + b.pos.x) * 0.5, (a.pos.y + b.pos.y) * 0.5, (a.pos.z + b.pos.z) * 0.5),
       stress: Math.abs(stressAtBreak),
       wasGear: beam.materialName === 'gear',
       wasSpar: beam.materialName === 'carbonSpar' || beam.materialName === 'joint',

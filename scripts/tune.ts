@@ -33,12 +33,21 @@ for (const sc of scenarios) {
     }
   }
   const t = sim.telemetry;
-  console.log('final log:', sim.log.slice(0, 6).map((l) => `[${l.level}] ${l.text}`).join(' | '));
+  console.log(
+    'final log:',
+    sim.log
+      .slice(0, 6)
+      .map((l) => `[${l.level}] ${l.text}`)
+      .join(' | '),
+  );
   if (sc === 'rig') {
     console.log(
       'checkpoints:',
       sim.rigCheckpoints
-        .map((c) => `${c.pct}%:${c.recorded ? (c.passed ? 'PASS' : 'FAIL') : '-'} tip=${fmt(c.tipDeflectionCm, 1)}cm stress=${fmt(c.maxStressPct, 0)}% brk=${c.brokenWing} pl=${c.plasticWing}`)
+        .map(
+          (c) =>
+            `${c.pct}%:${c.recorded ? (c.passed ? 'PASS' : 'FAIL') : '-'} tip=${fmt(c.tipDeflectionCm, 1)}cm stress=${fmt(c.maxStressPct, 0)}% brk=${c.brokenWing} pl=${c.plasticWing}`,
+        )
         .join(' | '),
       'failure=',
       sim.rigFailurePct,

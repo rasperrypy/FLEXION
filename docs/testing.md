@@ -15,31 +15,32 @@ npm run ci:smoke
 - **TypeScript:** `npm run typecheck` runs `tsc --noEmit` in strict mode over `src/`. `tsconfig.json`
   sets `strict`, `noFallthroughCasesInSwitch` and `isolatedModules`.
 - **Vitest:** `npm test` runs `vitest run`. Tests are discovered from `src/tests/**/*.test.ts` in a
-  Node environment (`vite.config.ts`). The suite has **6 files and 17 tests** and takes about 80 s
-  on the development machine (Node 24, Windows); most of that time is real fixed-step simulation.
+  Node environment (`vite.config.ts`). The suite has **6 files and 17 tests** and takes about 80–120 s
+  on the development machine (Node 24, Windows) depending on machine load; most of that time is real
+  fixed-step simulation.
 - **CI smoke:** `npm run ci:smoke` runs all six scenarios for short windows and fails on non-finite
   state, missing stall onset, a missed crash impact, broken runway/cruise invariants or failed rig
-  checkpoints. It takes about one minute locally.
+  checkpoints. It takes about 70–90 s locally.
 
 ### Test coverage
 
-| File | Tests | What it asserts |
-| --- | --- | --- |
-| `src/tests/core.test.ts` | 2 | Single-beam XPBD extension follows `F / (EA/L)` and unloads elastically; AF-01 build sanity (node/beam/strip counts, 1,000 kg mass, finite centre of mass). |
-| `src/tests/aero.test.ts` | 3 | Section lift rises, peaks near the critical angle and drops smoothly after stall; drag grows in separated flow; the negative-angle branch is symmetric; stall fraction is monotonic through the break and a flap bonus delays onset. |
-| `src/tests/environment.test.ts` | 5 | Mean wind uses the blow-toward convention; shear uses height above ground; crosswind load-time air data matches step one with no sideslip jump; wind does not leak between scenario loads; sideslip sign is correct for wind from the left and from the right. |
-| `src/tests/flights.test.ts` | 3 | Runway settles on three wheels without damage; the stall scenario starts genuinely stalled (AoA above critical, `stall` true, severity above the alert threshold) and recovers with forward stick and power; hands-off cruise holds altitude, bank, heading and speed without damage. |
-| `src/tests/crosswind.test.ts` | 1 | The crosswind scenario descends from short final, touches down on the runway and rolls out with the engine at idle or above, without broken beams. |
-| `src/tests/structure.test.ts` | 3 | A single beam yields, keeps residual deformation after unload and does not fail below ultimate; the crash scenario sets crash flags, breaks structure, produces plastic deformation and settles without NaN; the rig holds 100/120/150% DLL checkpoints with plastic wing beams and no wing failure. |
+| File                            | Tests | What it asserts                                                                                                                                                                                                                                                                                      |
+| ------------------------------- | ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/tests/core.test.ts`        | 2     | Single-beam XPBD extension follows `F / (EA/L)` and unloads elastically; AF-01 build sanity (node/beam/strip counts, 1,000 kg mass, finite centre of mass).                                                                                                                                          |
+| `src/tests/aero.test.ts`        | 3     | Section lift rises, peaks near the critical angle and drops smoothly after stall; drag grows in separated flow; the negative-angle branch is symmetric; stall fraction is monotonic through the break and a flap bonus delays onset.                                                                 |
+| `src/tests/environment.test.ts` | 5     | Mean wind uses the blow-toward convention; shear uses height above ground; crosswind load-time air data matches step one with no sideslip jump; wind does not leak between scenario loads; sideslip sign is correct for wind from the left and from the right.                                       |
+| `src/tests/flights.test.ts`     | 3     | Runway settles on three wheels without damage; the stall scenario starts genuinely stalled (AoA above critical, `stall` true, severity above the alert threshold) and recovers with forward stick and power; hands-off cruise holds altitude, bank, heading and speed without damage.                |
+| `src/tests/crosswind.test.ts`   | 1     | The crosswind scenario descends from short final, touches down on the runway and rolls out with the engine at idle or above, without broken beams.                                                                                                                                                   |
+| `src/tests/structure.test.ts`   | 3     | A single beam yields, keeps residual deformation after unload and does not fail below ultimate; the crash scenario sets crash flags, breaks structure, produces plastic deformation and settles without NaN; the rig holds 100/120/150% DLL checkpoints with plastic wing beams and no wing failure. |
 
 ## Headless tools
 
-| Command | Purpose |
-| --- | --- |
+| Command                                             | Purpose                                                                                                                                                                                                                                                                                                                                        |
+| --------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npx tsx scripts/tune.ts <scenario[,..]> <seconds>` | Diagnostic runner for `runway`, `cruise`, `stall`, `crosswind`, `rig`, `crash`. Prints air data, attitude, thrust, rpm, broken beams, integrity, stress, wing flex, stall severity, rig state and wheel count once per second (or every two seconds above 20 s). Log lines are printed at the end. It is diagnostic, not an assertion harness. |
-| `npx tsx scripts/takeoff.ts` | Scripted runway takeoff: applies takeoff power, rotates after 34 m/s and holds a low climb pitch. Useful for checking rotation, lift-off and climb. |
-| `npx tsx scripts/bench.ts` | Measures solver cost for different iteration and substep counts; see [performance.md](performance.md). |
-| `npx tsx scripts/ci_smoke.ts` | Coarse integration checks used by CI. |
+| `npx tsx scripts/takeoff.ts`                        | Scripted runway takeoff: applies takeoff power, rotates after 34 m/s and holds a low climb pitch. Useful for checking rotation, lift-off and climb.                                                                                                                                                                                            |
+| `npx tsx scripts/bench.ts`                          | Measures solver cost for different iteration and substep counts; see [performance.md](performance.md).                                                                                                                                                                                                                                         |
+| `npx tsx scripts/ci_smoke.ts`                       | Coarse integration checks used by CI.                                                                                                                                                                                                                                                                                                          |
 
 ## Measured validation evidence
 
@@ -142,5 +143,5 @@ labels if the failure is not fixed in the same change.
   trigger. Wing drop comes only from initial bank, turbulence or perturbation.
 - The stall scenario recovers quickly hands-off; pilot input changes the recovery path but is not
   required to stop the nose drop.
-- Full-suite runtime is about 80 s; CI runs it on Node 20 and Node 22.
+- Full-suite runtime is about 80–120 s locally; CI runs it on Node 20 and Node 22.
 - Tests check simulation state, not a rendered view, because no renderer exists yet.

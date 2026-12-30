@@ -103,12 +103,7 @@ function ridged(x: number, z: number, octaves = 5): number {
 
 /** True when (x,z) is on the paved runway (used for friction and visuals). */
 export function isOnRunway(x: number, z: number): boolean {
-  return (
-    x >= RUNWAY.xMin &&
-    x <= RUNWAY.xMax &&
-    Math.abs(z) <= RUNWAY.halfWidth &&
-    true
-  );
+  return x >= RUNWAY.xMin && x <= RUNWAY.xMax && Math.abs(z) <= RUNWAY.halfWidth && true;
 }
 
 /**

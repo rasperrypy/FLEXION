@@ -5,13 +5,13 @@
 FLEXION is currently in a **physics-preview** stage. There is no browser interface yet, and no
 stable application release has been published.
 
-| Version | Status | Security support |
-| --- | --- | --- |
-| `0.1.x` | Physics preview (pre-release) | Supported on a best-effort basis |
-| Older / unreleased local snapshots | Development only | Not supported |
+| Version                            | Status                        | Security support                 |
+| ---------------------------------- | ----------------------------- | -------------------------------- |
+| `0.1.x`                            | Physics preview (pre-release) | Supported on a best-effort basis |
+| Older / unreleased local snapshots | Development only              | Not supported                    |
 
-Security fixes are applied on the `main` branch. When the first tagged release is published, this
-table will list the supported release lines.
+Security fixes are applied on the `main` branch. `v0.1.0` is published as a pre-release of the
+physics preview; this table will be updated as later releases ship.
 
 ## Reporting a vulnerability
 

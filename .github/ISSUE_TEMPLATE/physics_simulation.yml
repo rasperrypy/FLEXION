@@ -1,6 +1,6 @@
 name: Physics or simulation issue
 description: Report unrealistic, unstable, or incorrect simulation behaviour.
-title: "[Physics]: "
+title: '[Physics]: '
 labels:
   - physics
   - needs-validation
@@ -62,8 +62,8 @@ body:
     attributes:
       label: Is the simulation numerically unstable?
       options:
-        - "No: finite results but physically wrong"
-        - "Yes: NaN, explosion, or solver divergence"
+        - 'No: finite results but physically wrong'
+        - 'Yes: NaN, explosion, or solver divergence'
         - Unsure
     validations:
       required: true

@@ -2,14 +2,7 @@ import { Vector3 } from 'three';
 import type { Atmosphere } from './Atmosphere';
 import type { SoftBody } from './SoftBody';
 
-export type ControlKey =
-  | 'none'
-  | 'aileronL'
-  | 'aileronR'
-  | 'flapL'
-  | 'flapR'
-  | 'elevator'
-  | 'rudder';
+export type ControlKey = 'none' | 'aileronL' | 'aileronR' | 'flapL' | 'flapR' | 'elevator' | 'rudder';
 
 export interface ControlDeflections {
   aileronL: number; // rad, + = trailing edge down (more lift)
@@ -239,7 +232,7 @@ function addSegmentVelocity(
   const dot1 = r1x * rx + r1y * ry + r1z * rz;
   const dot2 = r2x * rx + r2y * ry + r2z * rz;
   const bracket = dot1 / l1 - dot2 / l2;
-  const k = (gamma / FOUR_PI) * bracket / (c2 + VORTEX_CORE2);
+  const k = ((gamma / FOUR_PI) * bracket) / (c2 + VORTEX_CORE2);
   out.x += cx * k;
   out.y += cy * k;
   out.z += cz * k;
@@ -575,7 +568,10 @@ export class AerodynamicSolver {
   private mixEmpennageMean(src: Float64Array, count: number): void {
     const id = this.activeIds;
     const strips = this.strips;
-    let hN = 0, hSum = 0, vN = 0, vSum = 0;
+    let hN = 0,
+      hSum = 0,
+      vN = 0,
+      vSum = 0;
     for (let ai = 0; ai < count; ai++) {
       const surf = strips[id[ai]].surface;
       if (surf === 'htail') {
@@ -598,13 +594,7 @@ export class AerodynamicSolver {
   }
 
   /** Main aerodynamic update. Resets node.aero forces and distributes new loads. */
-  compute(
-    body: SoftBody,
-    env: Atmosphere,
-    controls: ControlDeflections,
-    dt: number,
-    usePropeller = true,
-  ): void {
+  compute(body: SoftBody, env: Atmosphere, controls: ControlDeflections, dt: number, usePropeller = true): void {
     const nodes = body.nodes;
     for (let i = 0; i < nodes.length; i++) nodes[i].aero.set(0, 0, 0);
 
@@ -676,7 +666,7 @@ export class AerodynamicSolver {
       this.w0Hat[ai].normalize();
 
       // Control effectiveness for this strip.
-      let delta = 0;
+      let delta: number;
       switch (s.control) {
         case 'aileronL':
           delta = controls.aileronL;
@@ -755,8 +745,7 @@ export class AerodynamicSolver {
           rootSkip !== 2,
           rootSkip !== 1,
         );
-        this.influence[ai * activeCount + aj] =
-          (this.tmpUVel.x * nx + this.tmpUVel.y * ny + this.tmpUVel.z * nz) * gf;
+        this.influence[ai * activeCount + aj] = (this.tmpUVel.x * nx + this.tmpUVel.y * ny + this.tmpUVel.z * nz) * gf;
       }
     }
 
@@ -978,19 +967,9 @@ export class AerodynamicSolver {
       const speedRef = Math.sqrt(weff.x * weff.x + weff.y * weff.y + weff.z * weff.z);
       const fwMin = 0.28 * speedRef + 0.05;
       if (fw < fwMin) fw = fwMin;
-      const alphaG = Math.atan2(
-        weff.x * n.x + weff.y * n.y + weff.z * n.z,
-        fw,
-      );
+      const alphaG = Math.atan2(weff.x * n.x + weff.y * n.y + weff.z * n.z, fw);
       const alphaAtt = this.alphaAttArr[ai];
-      evaluateSection(
-        s.section,
-        alphaAtt,
-        this.alphaSepArr[ai],
-        this.flapBonus[ai],
-        this.secOut,
-        this.sMix[ai],
-      );
+      evaluateSection(s.section, alphaAtt, this.alphaSepArr[ai], this.flapBonus[ai], this.secOut, this.sMix[ai]);
       const cl = this.secOut.cl;
       const cd = this.secOut.cd;
 
@@ -1051,12 +1030,7 @@ export class AerodynamicSolver {
     }
   }
 
-  private applyFuselageDrag(
-    body: SoftBody,
-    env: Atmosphere,
-    fus: FuselageAero,
-    slip: Slipstream | null,
-  ): void {
+  private applyFuselageDrag(body: SoftBody, env: Atmosphere, fus: FuselageAero, slip: Slipstream | null): void {
     env.windAt(fus.centerPos.x, fus.centerPos.y, fus.centerPos.z, this.tmpWind);
     this.addWash(this.tmpWind, fus.centerPos, slip);
     const w = this.tmpWind.sub(fus.centerVel);
@@ -1078,11 +1052,7 @@ export class AerodynamicSolver {
     const fPar = 0.5 * rho * fus.cdAxial * fus.areaRef * parSpeed;
     const fPerp = 0.5 * rho * fus.cdCross * fus.areaCross * perpSpeed;
     // F = coefficient * |w_component| * w_component
-    this.tmpForce.set(
-      w.x * fPar + wpx * fPerp,
-      w.y * fPar + wpy * fPerp,
-      w.z * fPar + wpz * fPerp,
-    );
+    this.tmpForce.set(w.x * fPar + wpx * fPerp, w.y * fPar + wpy * fPerp, w.z * fPar + wpz * fPerp);
     for (let k = 0; k < fus.attachCenter.length; k++) {
       body.nodes[fus.attachCenter[k]].aero.addScaledVector(this.tmpForce, fus.weightsCenter[k]);
     }
@@ -1151,7 +1121,7 @@ export class AerodynamicSolver {
     prop.torqueEngine = qEng;
     const advSpeed = va;
     prop.efficiency = qProp * omega > 1 ? (thrust * advSpeed) / (qProp * omega) : 0;
-    prop.rpm = omegaNew * 60 / (2 * Math.PI);
+    prop.rpm = (omegaNew * 60) / (2 * Math.PI);
 
     // Apply thrust at engine mount nodes along the live axis.
     if (Number.isFinite(thrust)) {

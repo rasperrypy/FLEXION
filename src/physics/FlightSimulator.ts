@@ -293,7 +293,8 @@ const RIG_CHECKPOINT_PCTS = [100, 120, 150, 175, 200];
 
 /**
  * Real-time flight simulator built around the soft-body airframe.
- * Runs a 60 Hz frame loop with 8 XPBD substeps and a 240 Hz aero solve.
+ * Runs a 60 Hz frame loop with 24 XPBD substeps and an aero solve every
+ * 6 substeps (144 Hz).
  */
 export class FlightSimulator {
   aircraft: Aircraft = createAircraft();
@@ -599,7 +600,11 @@ export class FlightSimulator {
         ac.updateAeroGeometry();
         const speed = 68;
         // Level flight: velocity along the horizontal heading, body pitched up.
-        body.setRigidVelocity(new Vector3(speed * Math.cos(heading), 0, -speed * Math.sin(heading)), zero, body.centerOfMass());
+        body.setRigidVelocity(
+          new Vector3(speed * Math.cos(heading), 0, -speed * Math.sin(heading)),
+          zero,
+          body.centerOfMass(),
+        );
         this.env.setParams({ windSpeed: 3.5, windDirDeg: 130, turbulence: 0.12, temperatureOffsetC: 2 });
         this.weatherPresetId = null;
         this.throttleTarget = 0.49;
@@ -1052,7 +1057,10 @@ export class FlightSimulator {
         this.rigAutoStopped = true;
         this.rigPercentTarget = this.rigPercentApplied;
         this.addLog('danger', `WING STRUCTURE FAILED AT ${this.rigPercentApplied.toFixed(1)}% DLL`);
-      } else if (this.rigPercentTarget >= this.rigLimitPct - 1e-4 && this.rigPercentApplied >= this.rigLimitPct - 1e-3) {
+      } else if (
+        this.rigPercentTarget >= this.rigLimitPct - 1e-4 &&
+        this.rigPercentApplied >= this.rigLimitPct - 1e-3
+      ) {
         this.rigAutoRun = false;
         this.rigAutoStopped = true;
         if (this.rigFailurePct === null) {
@@ -1105,7 +1113,9 @@ export class FlightSimulator {
       for (let b = 0; b < nBays; b++) {
         const a = stations[b].chordDesign;
         const c = stations[b + 1].chordDesign;
-        const width = Math.abs(body.nodes[stations[b + 1].ftop].originalPos.z - body.nodes[stations[b].ftop].originalPos.z);
+        const width = Math.abs(
+          body.nodes[stations[b + 1].ftop].originalPos.z - body.nodes[stations[b].ftop].originalPos.z,
+        );
         const area = 0.5 * (a + c) * width;
         areas.push(area);
         areaSum += area;
@@ -1136,7 +1146,7 @@ export class FlightSimulator {
     const rawR = this.rawWingTipFlex(1);
     // rigBaselineTipY holds the left raw baseline; compute both baselines in a
     // side-agnostic way from the initial raw values captured at load.
-    return ((rawL - this.baselineTipRawL + rawR - this.baselineTipRawR) * 0.5) * 100;
+    return (rawL - this.baselineTipRawL + rawR - this.baselineTipRawR) * 0.5 * 100;
   }
 
   private countWingBroken(): number {
@@ -1192,7 +1202,11 @@ export class FlightSimulator {
       breakCount++;
       const beam = body.beams[ev.beam];
       if (beam) {
-        const isCritical = beam.materialName === 'carbonSpar' || beam.materialName === 'joint' || beam.kind === 'carry' || beam.kind === 'spar';
+        const isCritical =
+          beam.materialName === 'carbonSpar' ||
+          beam.materialName === 'joint' ||
+          beam.kind === 'carry' ||
+          beam.kind === 'spar';
         if (isCritical && ev.component !== 'gearL' && ev.component !== 'gearR' && ev.component !== 'gearNose') {
           breakSparCount++;
           if (criticalLabels.length < 3) criticalLabels.push(beam.label);
@@ -1216,13 +1230,11 @@ export class FlightSimulator {
       if (breakCount >= 6 && criticalLabels.length === 0) {
         this.logOnce('multi-break', 'caution', `${breakCount} skin / rib members failed under load`, 0.7);
       } else if (criticalLabels.length > 0) {
-        const more = breakSparCount > criticalLabels.length ? ` (+${breakSparCount - criticalLabels.length} more primary members)` : '';
-        this.logOnce(
-          'spar-break',
-          'danger',
-          `PRIMARY STRUCTURE FAILED · ${criticalLabels.join(' · ')}${more}`,
-          0.8,
-        );
+        const more =
+          breakSparCount > criticalLabels.length
+            ? ` (+${breakSparCount - criticalLabels.length} more primary members)`
+            : '';
+        this.logOnce('spar-break', 'danger', `PRIMARY STRUCTURE FAILED · ${criticalLabels.join(' · ')}${more}`, 0.8);
       } else {
         this.logOnce('skin-break', 'caution', `${breakCount} secondary members failed`, 0.9);
       }
@@ -1259,7 +1271,6 @@ export class FlightSimulator {
       }
     }
 
-    const gearHubGrounded = ac.gearUnits.some((g) => nodes[g.hub].grounded);
     if (bestWheel > 0.6 && bestWheelPos) {
       if (bestWheel > 1.1) {
         this.fxEvents.push({
@@ -1412,10 +1423,16 @@ export class FlightSimulator {
     const tip = stations[stations.length - 1];
     const root = stations[0];
     const tipY =
-      (body.nodes[tip.ftop].pos.y + body.nodes[tip.fbot].pos.y + body.nodes[tip.rtop].pos.y + body.nodes[tip.rbot].pos.y) *
+      (body.nodes[tip.ftop].pos.y +
+        body.nodes[tip.fbot].pos.y +
+        body.nodes[tip.rtop].pos.y +
+        body.nodes[tip.rbot].pos.y) *
       0.25;
     const rootY =
-      (body.nodes[root.ftop].pos.y + body.nodes[root.fbot].pos.y + body.nodes[root.rtop].pos.y + body.nodes[root.rbot].pos.y) *
+      (body.nodes[root.ftop].pos.y +
+        body.nodes[root.fbot].pos.y +
+        body.nodes[root.rtop].pos.y +
+        body.nodes[root.rbot].pos.y) *
       0.25;
     return tipY - rootY;
   }

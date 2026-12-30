@@ -39,11 +39,11 @@ There is no binary stall switch. Separation is continuous, and drag rises as lif
 
 Section definitions in `Aircraft.ts`:
 
-| Surface | `a0` (1/rad) | `alphaZero` | Positive stall | Raw width | `cd0` | `sepLift` |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wing | 5.8 | −0.036 rad | 0.225 rad (12.9°) | 0.11 rad | 0.0085 | 1.06 |
-| Horizontal tail | 4.9 | 0 | 0.240 rad (13.8°) | 0.10 rad | 0.011 | 1.00 |
-| Fin | 4.4 | 0 | 0.250 rad (14.3°) | 0.10 rad | 0.012 | 1.00 |
+| Surface         | `a0` (1/rad) | `alphaZero` |    Positive stall | Raw width |  `cd0` | `sepLift` |
+| --------------- | -----------: | ----------: | ----------------: | --------: | -----: | --------: |
+| Wing            |          5.8 |  −0.036 rad | 0.225 rad (12.9°) |  0.11 rad | 0.0085 |      1.06 |
+| Horizontal tail |          4.9 |           0 | 0.240 rad (13.8°) |  0.10 rad |  0.011 |      1.00 |
+| Fin             |          4.4 |           0 | 0.250 rad (14.3°) |  0.10 rad |  0.012 |      1.00 |
 
 Flaps and control surfaces shift the local section angle and stall threshold through `stallBonus`.
 Flap deflection is positive trailing-edge-down; ailerons move differentially, elevator positive is

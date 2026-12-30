@@ -49,13 +49,14 @@ Beams may belong to `fuselage`, `wingL`, `wingR`, `htailL`, `htailR`, `vtail`, `
    - recover velocities from positions and apply ground restitution, Coulomb friction and wheel
      behaviour using the accumulated normal contact load;
    - run the `beforeSubstep` callback (the simulator uses this to refresh geometry and run
-     aerodynamics every fourth substep).
+     aerodynamics every sixth substep).
 3. Publish positions and velocities back to `BodyNode` objects.
 4. Run `updateMaterials` once for the frame (plasticity, damage, fatigue, fracture).
 5. Refresh stress, displacement and timing metadata.
 
 `FlightSimulator` sets `SUBSTEPS = 24`, `SOLVER_ITERATIONS = 8`, gravity `9.81 m/s²`, and calls aero
-every 4 substeps. The solver state is stored in typed arrays to avoid per-substep allocations.
+every 6 substeps (144 Hz). The solver state is stored in typed arrays to avoid per-substep
+allocations.
 
 ### Ground contact and tyres
 
@@ -73,6 +74,7 @@ load (25 ms time constant). Friction is applied after velocity recovery:
 - **Non-wheel skin:** Coulomb limit `mu · N · dt / m` with `mu` 0.5 on runway, 0.58 on terrain, 1.4 in water.
 
 The tangential speed budget is therefore proportional to real contact load, not to gravity alone. At rest on flat ground, `N/m ≈ g`, so the limits are close to `0.85 g`, `0.022 g` and `0.78 g` for grip, rolling and full braking.
+
 - Wheel heading follows the projected wheel forward vector; the nose wheel can be steered up to
   ±0.6 rad by the simulator.
 
@@ -86,15 +88,15 @@ modulus, tensile yield and ultimate stress, linear hardening modulus, failure st
 yield and ultimate factors (buckling relief for thin members), fatigue limit, rate, exponent, damping,
 density and a debug colour.
 
-| Material | Use | E (GPa) | Yield (MPa) | Ultimate (MPa) | Failure strain | Comp. yield factor |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `carbonSpar` | CFRP spar caps | 118 | 860 | 1280 | 0.013 | 0.74 |
-| `carbonSkin` | CFRP sandwich skins and shear webs | 48 | 270 | 410 | 0.018 | 0.50 |
-| `rib` | Composite ribs and stringers | 58 | 330 | 470 | 0.022 | 0.72 |
-| `frame` | Aluminium fuselage frames | 72 | 330 | 470 | 0.065 | 0.78 |
-| `stringer` | Aluminium stringers and skin panels | 72 | 295 | 420 | 0.052 | 0.60 |
-| `joint` | Steel root fittings | 190 | 920 | 1180 | 0.040 | 0.90 |
-| `gear` | Spring-steel gear struts | 6.0 | 580 | 860 | 0.22 | 0.86 |
+| Material     | Use                                 | E (GPa) | Yield (MPa) | Ultimate (MPa) | Failure strain | Comp. yield factor |
+| ------------ | ----------------------------------- | ------: | ----------: | -------------: | -------------: | -----------------: |
+| `carbonSpar` | CFRP spar caps                      |     118 |         860 |           1280 |          0.013 |               0.74 |
+| `carbonSkin` | CFRP sandwich skins and shear webs  |      48 |         270 |            410 |          0.018 |               0.50 |
+| `rib`        | Composite ribs and stringers        |      58 |         330 |            470 |          0.022 |               0.72 |
+| `frame`      | Aluminium fuselage frames           |      72 |         330 |            470 |          0.065 |               0.78 |
+| `stringer`   | Aluminium stringers and skin panels |      72 |         295 |            420 |          0.052 |               0.60 |
+| `joint`      | Steel root fittings                 |     190 |         920 |           1180 |          0.040 |               0.90 |
+| `gear`       | Spring-steel gear struts            |     6.0 |         580 |            860 |           0.22 |               0.86 |
 
 The `gear` modulus is deliberately an effective lumped value: compliant enough to show oleo-like
 travel, while its stress scale can still break on a hard landing. Values are calibrated engineering
@@ -160,7 +162,7 @@ lattice and material update as flight; it is not a separate simplified beam mode
 ## Numerical guarantees and limits
 
 - Beam and strip loops are allocation-free after construction; state is kept in typed arrays.
-- Aero forces are refreshed every 4 substeps and held between refreshes.
+- Aero forces are refreshed every 6 substeps (144 Hz) and held between refreshes.
 - Ground contact uses a heightfield; cliffs and overhangs are not represented.
 - Material update is once per frame; sub-frame fracture growth is not modelled.
 - No explicit thermal, aeroelastic flutter, buckling mode or composite ply failure model is present.

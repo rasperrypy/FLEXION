@@ -8,20 +8,20 @@ number of agents.
 
 ## Roles
 
-| Role | Responsibility |
-| --- | --- |
-| Physics Lead | Owns the overall physics plan, resolves design conflicts, integrates contributions, and writes the final technical report. |
-| Aerodynamics Specialist | Investigates lift, drag, stall, separation, wake, propeller, and atmosphere behaviour. |
-| Crosswind Specialist | Investigates wind conventions, initial conditions, relative airflow, sideslip, lateral-directional stability, and ground handling. |
-| Structural Physics Specialist | Investigates solver stability, load paths, materials, plasticity, fatigue, fracture, gear contact, and impact response. |
-| Testing & Validation Specialist | Reproduces failures independently, proposes measurable regression tests, and reports discrepancies without weakening assertions. |
-| Repository Architect | Owns repository layout, community templates, labels, and project conventions. |
-| Documentation Engineer | Owns README, technical documentation, installation guides, and diagrams. |
-| Git & Release Engineer | Owns branching, commit hygiene, version tags, changelog, roadmap, and release notes. |
-| CI/CD Engineer | Owns GitHub Actions workflows, caching, build/test automation, and release artifacts. |
-| Visual Identity Designer | Owns logo, banner, and diagram presentation. |
-| Security Engineer | Audits secrets, permissions, dependencies, ignore rules, and repository hygiene. |
-| Independent Reviewer | Audits deliverables and verifies that documentation and CI match the implementation. |
+| Role                            | Responsibility                                                                                                                     |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Physics Lead                    | Owns the overall physics plan, resolves design conflicts, integrates contributions, and writes the final technical report.         |
+| Aerodynamics Specialist         | Investigates lift, drag, stall, separation, wake, propeller, and atmosphere behaviour.                                             |
+| Crosswind Specialist            | Investigates wind conventions, initial conditions, relative airflow, sideslip, lateral-directional stability, and ground handling. |
+| Structural Physics Specialist   | Investigates solver stability, load paths, materials, plasticity, fatigue, fracture, gear contact, and impact response.            |
+| Testing & Validation Specialist | Reproduces failures independently, proposes measurable regression tests, and reports discrepancies without weakening assertions.   |
+| Repository Architect            | Owns repository layout, community templates, labels, and project conventions.                                                      |
+| Documentation Engineer          | Owns README, technical documentation, installation guides, and diagrams.                                                           |
+| Git & Release Engineer          | Owns branching, commit hygiene, version tags, changelog, roadmap, and release notes.                                               |
+| CI/CD Engineer                  | Owns GitHub Actions workflows, caching, build/test automation, and release artifacts.                                              |
+| Visual Identity Designer        | Owns logo, banner, and diagram presentation.                                                                                       |
+| Security Engineer               | Audits secrets, permissions, dependencies, ignore rules, and repository hygiene.                                                   |
+| Independent Reviewer            | Audits deliverables and verifies that documentation and CI match the implementation.                                               |
 
 ## Working cycle
 

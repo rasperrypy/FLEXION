@@ -303,15 +303,18 @@ function makeStrip(
   };
 }
 
-function buildAttach(
-  lo: FrameStation,
-  hi: FrameStation,
-  centerT: number,
-): { nodes: number[]; weights: number[] } {
+function buildAttach(lo: FrameStation, hi: FrameStation, centerT: number): { nodes: number[]; weights: number[] } {
   const wH = (0.25 - lo.frontFrac) / (lo.hingeFrac - lo.frontFrac);
   const wF = (1 - wH) * 0.5;
   const t = centerT;
-  const nodes = [lo.ftop, lo.fbot, lo.hinge >= 0 ? lo.hinge : lo.rtop, hi.ftop, hi.fbot, hi.hinge >= 0 ? hi.hinge : hi.rtop];
+  const nodes = [
+    lo.ftop,
+    lo.fbot,
+    lo.hinge >= 0 ? lo.hinge : lo.rtop,
+    hi.ftop,
+    hi.fbot,
+    hi.hinge >= 0 ? hi.hinge : hi.rtop,
+  ];
   // For 4-node surfaces the hinge centre is the average of rtop/rbot, so each
   // receives half of the hinge weight.
   if (lo.hinge < 0 && hi.hinge < 0) {
@@ -427,7 +430,16 @@ export class Aircraft {
         const y = FUS_CY[r] + FUS_RY[r] * Math.sin(a);
         const z = FUS_RZ[r] * Math.cos(a);
         const radius = r < 2 ? 0.22 : r > 7 ? 0.16 : 0.25;
-        const idx = body.addNode('fuselage', FUS_X[r], y, z, perNode, radius, 'structure', `Fuselage frame ${r} node ${i}`);
+        const idx = body.addNode(
+          'fuselage',
+          FUS_X[r],
+          y,
+          z,
+          perNode,
+          radius,
+          'structure',
+          `Fuselage frame ${r} node ${i}`,
+        );
         nodes.push(idx);
       }
       this.fuselageRings.push({
@@ -532,7 +544,16 @@ export class Aircraft {
           const y = yc + ring.yn * thick;
           const z = side * WING_Z[st];
           const mass = (stationTotal * ring.massF) / WING_MASS_FACTOR_SUM;
-          const idx = body.addNode(comp, x, y, z, mass, 0.17, 'structure', `${this.sideKey(sideIdx)} wing ${ring.label} station ${st}`);
+          const idx = body.addNode(
+            comp,
+            x,
+            y,
+            z,
+            mass,
+            0.17,
+            'structure',
+            `${this.sideKey(sideIdx)} wing ${ring.label} station ${st}`,
+          );
           nodes.push(idx);
         }
         stationNodes.push(nodes);
@@ -671,7 +692,8 @@ export class Aircraft {
       control = side < 0 ? 'flapL' : 'flapR';
       gain = 0.55;
     }
-    const s = (WING_Z[bay] + (WING_Z[bay + 1] - WING_Z[bay]) * centerT - AF01.wingRootZ) / (AF01.wingHalfSpan - AF01.wingRootZ);
+    const s =
+      (WING_Z[bay] + (WING_Z[bay + 1] - WING_Z[bay]) * centerT - AF01.wingRootZ) / (AF01.wingHalfSpan - AF01.wingRootZ);
     const id = this.strips.length;
     const strip = makeStrip(
       id,
@@ -759,10 +781,30 @@ export class Aircraft {
         const a = stationNodes[bay];
         const b = stationNodes[bay + 1];
         const segKey = `${comp}:bay${bay}`;
-        body.addBeam(a[0], b[0], 'carbonSpar', 2.7e-4, { component: comp, segmentKey: segKey, label: 'Stabilizer front spar upper', kind: 'spar' });
-        body.addBeam(a[1], b[1], 'carbonSpar', 2.7e-4, { component: comp, segmentKey: segKey, label: 'Stabilizer front spar lower', kind: 'spar' });
-        body.addBeam(a[2], b[2], 'carbonSpar', 1.6e-4, { component: comp, segmentKey: segKey, label: 'Stabilizer rear spar upper', kind: 'spar' });
-        body.addBeam(a[3], b[3], 'carbonSpar', 1.6e-4, { component: comp, segmentKey: segKey, label: 'Stabilizer rear spar lower', kind: 'spar' });
+        body.addBeam(a[0], b[0], 'carbonSpar', 2.7e-4, {
+          component: comp,
+          segmentKey: segKey,
+          label: 'Stabilizer front spar upper',
+          kind: 'spar',
+        });
+        body.addBeam(a[1], b[1], 'carbonSpar', 2.7e-4, {
+          component: comp,
+          segmentKey: segKey,
+          label: 'Stabilizer front spar lower',
+          kind: 'spar',
+        });
+        body.addBeam(a[2], b[2], 'carbonSpar', 1.6e-4, {
+          component: comp,
+          segmentKey: segKey,
+          label: 'Stabilizer rear spar upper',
+          kind: 'spar',
+        });
+        body.addBeam(a[3], b[3], 'carbonSpar', 1.6e-4, {
+          component: comp,
+          segmentKey: segKey,
+          label: 'Stabilizer rear spar lower',
+          kind: 'spar',
+        });
         const braces: Array<[number, number]> = [
           [0, 2],
           [2, 0],
@@ -910,10 +952,30 @@ export class Aircraft {
       const a = stationNodes[bay];
       const b = stationNodes[bay + 1];
       const segKey = `vtail:bay${bay}`;
-      body.addBeam(a[0], b[0], 'carbonSpar', 2.8e-4, { component: 'vtail', segmentKey: segKey, label: 'Fin front spar left', kind: 'spar' });
-      body.addBeam(a[1], b[1], 'carbonSpar', 2.8e-4, { component: 'vtail', segmentKey: segKey, label: 'Fin front spar right', kind: 'spar' });
-      body.addBeam(a[2], b[2], 'carbonSpar', 1.6e-4, { component: 'vtail', segmentKey: segKey, label: 'Fin rear spar left', kind: 'spar' });
-      body.addBeam(a[3], b[3], 'carbonSpar', 1.6e-4, { component: 'vtail', segmentKey: segKey, label: 'Fin rear spar right', kind: 'spar' });
+      body.addBeam(a[0], b[0], 'carbonSpar', 2.8e-4, {
+        component: 'vtail',
+        segmentKey: segKey,
+        label: 'Fin front spar left',
+        kind: 'spar',
+      });
+      body.addBeam(a[1], b[1], 'carbonSpar', 2.8e-4, {
+        component: 'vtail',
+        segmentKey: segKey,
+        label: 'Fin front spar right',
+        kind: 'spar',
+      });
+      body.addBeam(a[2], b[2], 'carbonSpar', 1.6e-4, {
+        component: 'vtail',
+        segmentKey: segKey,
+        label: 'Fin rear spar left',
+        kind: 'spar',
+      });
+      body.addBeam(a[3], b[3], 'carbonSpar', 1.6e-4, {
+        component: 'vtail',
+        segmentKey: segKey,
+        label: 'Fin rear spar right',
+        kind: 'spar',
+      });
       const braces: Array<[number, number]> = [
         [0, 2],
         [2, 0],
@@ -993,7 +1055,8 @@ export class Aircraft {
   ): void {
     const body = this.body;
     const hub = body.addNode(component, hubPos[0], hubPos[1], hubPos[2], hubMass, radius, 'wheel', `${name} wheel hub`);
-    const targets = attachTargets ?? this.nearestFuselage(attachProbe[0], attachProbe[1], attachProbe[2], 3, new Set([hub]));
+    const targets =
+      attachTargets ?? this.nearestFuselage(attachProbe[0], attachProbe[1], attachProbe[2], 3, new Set([hub]));
     for (const t of targets) {
       body.addBeam(hub, t, 'gear', strutArea, {
         component,
@@ -1026,8 +1089,30 @@ export class Aircraft {
     // Hubs sit near 40% wing chord, about 0.23 m aft of the centre of mass,
     // so the nose wheel carries roughly 10% of the weight and the aircraft
     // rotates cleanly about the main gear.
-    this.addGearUnit('gearR', 'Right main gear', [-0.05, -0.64, 1.36], 10, 0.3, 0.2, 1, 3.4e-5, [-0.05, -0.52, 0.46], [rSt.rbot, rSt.fbot, ...fusR]);
-    this.addGearUnit('gearL', 'Left main gear', [-0.05, -0.64, -1.36], 10, 0.3, 0.2, -1, 3.4e-5, [-0.05, -0.52, -0.46], [lSt.rbot, lSt.fbot, ...fusL]);
+    this.addGearUnit(
+      'gearR',
+      'Right main gear',
+      [-0.05, -0.64, 1.36],
+      10,
+      0.3,
+      0.2,
+      1,
+      3.4e-5,
+      [-0.05, -0.52, 0.46],
+      [rSt.rbot, rSt.fbot, ...fusR],
+    );
+    this.addGearUnit(
+      'gearL',
+      'Left main gear',
+      [-0.05, -0.64, -1.36],
+      10,
+      0.3,
+      0.2,
+      -1,
+      3.4e-5,
+      [-0.05, -0.52, -0.46],
+      [lSt.rbot, lSt.fbot, ...fusL],
+    );
     this.addGearUnit('gearNose', 'Nose gear', [2.62, -0.75, 0], 7, 0.26, 0.14, 0, 2.4e-5, [2.6, -0.42, 0.0]);
   }
 
@@ -1042,7 +1127,7 @@ export class Aircraft {
     // the nose wheel carries a useful share of the weight on the ground.
     const ringWeights: Array<[number, number]> = [
       [0, 0.12],
-      [1, 0.30],
+      [1, 0.3],
       [2, 0.34],
       [3, 0.24],
     ];
@@ -1059,7 +1144,6 @@ export class Aircraft {
   }
 
   private buildPropeller(): void {
-    const body = this.body;
     const ring0 = this.fuselageRings[0].nodes;
     const attachNodes = ring0.slice();
     const attachWeights = ring0.map(() => 1 / ring0.length);
@@ -1311,11 +1395,7 @@ export class Aircraft {
         nz = 0;
       }
       s.eNormal.set(nx, ny, nz);
-      s.pC.set(
-        s.pMid.x + cvx * 0.5 * s.chord,
-        s.pMid.y + cvy * 0.5 * s.chord,
-        s.pMid.z + cvz * 0.5 * s.chord,
-      );
+      s.pC.set(s.pMid.x + cvx * 0.5 * s.chord, s.pMid.y + cvy * 0.5 * s.chord, s.pMid.z + cvz * 0.5 * s.chord);
       s.area = Math.max(0, s.chord * s.width);
     }
 
